@@ -1,0 +1,10 @@
+.app { max-width: 900px; margin: 0 auto; padding: 1rem; text-align: left; }
+.layout { display: flex; gap: 2rem; flex-wrap: wrap; }
+.campo { display: grid; grid-template-columns: 110px repeat(3, 110px); gap: 6px; align-items: center; }
+.rotulo { font-size: 0.8rem; opacity: 0.7; text-align: center; }
+.zona { height: 80px; border: 2px solid transparent; border-radius: 8px; color: white; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
+.zona strong { font-size: 1.1rem; }
+.zona span { font-size: 0.75rem; opacity: 0.85; }
+.zona.ativa { border-color: white; }
+.detalhe { min-width: 260px; flex: 1; }

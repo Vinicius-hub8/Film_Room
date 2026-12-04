@@ -66,18 +66,32 @@ function Detalhe({ zona }) {
   )
 }
 function App() {
+  const [times, setTimes] = useState([])
+  const [time, setTime] = useState('SEA')
   const [dados, setDados] = useState(null)
   const [selecionada, setSelecionada] = useState(null)
 
   useEffect(() => {
-    fetch('/zonas_SEA.json').then((r) => r.json()).then(setDados)
+    fetch('/times.json').then((r) => r.json()).then(setTimes)
   }, [])
+
+  useEffect(() => {
+    setSelecionada(null)
+    fetch(`/zonas_${time}.json`).then((r) => r.json()).then(setDados)
+  }, [time])
 
   if (!dados) return <p>Carregando...</p>
 
   return (
     <div className="app">
-      <h1>Film Room: {dados.time}</h1>
+      <h1>
+        Film Room:{' '}
+        <select value={time} onChange={(e) => setTime(e.target.value)}>
+          {times.map((t) => (
+            <option key={t} value={t}>{t}</option>
+          ))}
+        </select>
+      </h1>
       <div className="layout">
         <Campo zonas={dados.zonas} selecionada={selecionada} onSelecionar={setSelecionada} />
         <Detalhe zona={selecionada} />
@@ -85,5 +99,4 @@ function App() {
     </div>
   )
 }
-
 export default App

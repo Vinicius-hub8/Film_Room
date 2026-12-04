@@ -1,0 +1,377 @@
+{
+  "time": "ARI",
+  "zonas": [
+    {
+      "faixa": "atrás da linha",
+      "lado": "left",
+      "alvos": 44,
+      "epa": -0.126,
+      "completos": 0.795,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 10
+        },
+        {
+          "nome": "G.Dortch",
+          "alvos": 9
+        },
+        {
+          "nome": "M.Carter",
+          "alvos": 5
+        }
+      ],
+      "com_motion": {
+        "alvos": 22,
+        "epa": -0.243,
+        "completos": 0.727
+      },
+      "sem_motion": {
+        "alvos": 22,
+        "epa": -0.008,
+        "completos": 0.864
+      }
+    },
+    {
+      "faixa": "atrás da linha",
+      "lado": "middle",
+      "alvos": 10,
+      "epa": -0.015,
+      "completos": 0.5,
+      "top_receptores": [
+        {
+          "nome": "T.Benson",
+          "alvos": 2
+        },
+        {
+          "nome": "J.Conner",
+          "alvos": 1
+        },
+        {
+          "nome": "T.McBride",
+          "alvos": 1
+        }
+      ],
+      "com_motion": {
+        "alvos": 7,
+        "epa": 0.139,
+        "completos": 0.571
+      },
+      "sem_motion": {
+        "alvos": 3,
+        "epa": -0.375,
+        "completos": 0.333
+      }
+    },
+    {
+      "faixa": "atrás da linha",
+      "lado": "right",
+      "alvos": 55,
+      "epa": -0.091,
+      "completos": 0.8,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 12
+        },
+        {
+          "nome": "G.Dortch",
+          "alvos": 8
+        },
+        {
+          "nome": "Z.Knight",
+          "alvos": 6
+        }
+      ],
+      "com_motion": {
+        "alvos": 34,
+        "epa": -0.079,
+        "completos": 0.794
+      },
+      "sem_motion": {
+        "alvos": 21,
+        "epa": -0.11,
+        "completos": 0.81
+      }
+    },
+    {
+      "faixa": "curto (0-9)",
+      "lado": "left",
+      "alvos": 122,
+      "epa": 0.215,
+      "completos": 0.705,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 32
+        },
+        {
+          "nome": "M.Harrison",
+          "alvos": 14
+        },
+        {
+          "nome": "E.Higgins",
+          "alvos": 13
+        }
+      ],
+      "com_motion": {
+        "alvos": 53,
+        "epa": 0.404,
+        "completos": 0.736
+      },
+      "sem_motion": {
+        "alvos": 69,
+        "epa": 0.07,
+        "completos": 0.681
+      }
+    },
+    {
+      "faixa": "curto (0-9)",
+      "lado": "middle",
+      "alvos": 83,
+      "epa": 0.042,
+      "completos": 0.735,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 27
+        },
+        {
+          "nome": "M.Carter",
+          "alvos": 10
+        },
+        {
+          "nome": "E.Higgins",
+          "alvos": 8
+        }
+      ],
+      "com_motion": {
+        "alvos": 33,
+        "epa": 0.255,
+        "completos": 0.818
+      },
+      "sem_motion": {
+        "alvos": 50,
+        "epa": -0.099,
+        "completos": 0.68
+      }
+    },
+    {
+      "faixa": "curto (0-9)",
+      "lado": "right",
+      "alvos": 139,
+      "epa": 0.072,
+      "completos": 0.748,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 43
+        },
+        {
+          "nome": "M.Wilson",
+          "alvos": 15
+        },
+        {
+          "nome": "Mi.Wilson",
+          "alvos": 13
+        }
+      ],
+      "com_motion": {
+        "alvos": 60,
+        "epa": -0.022,
+        "completos": 0.75
+      },
+      "sem_motion": {
+        "alvos": 79,
+        "epa": 0.144,
+        "completos": 0.747
+      }
+    },
+    {
+      "faixa": "médio (10-19)",
+      "lado": "left",
+      "alvos": 44,
+      "epa": 0.613,
+      "completos": 0.591,
+      "top_receptores": [
+        {
+          "nome": "M.Harrison",
+          "alvos": 12
+        },
+        {
+          "nome": "M.Wilson",
+          "alvos": 10
+        },
+        {
+          "nome": "T.McBride",
+          "alvos": 9
+        }
+      ],
+      "com_motion": {
+        "alvos": 13,
+        "epa": 1.127,
+        "completos": 0.846
+      },
+      "sem_motion": {
+        "alvos": 31,
+        "epa": 0.397,
+        "completos": 0.484
+      }
+    },
+    {
+      "faixa": "médio (10-19)",
+      "lado": "middle",
+      "alvos": 34,
+      "epa": 0.488,
+      "completos": 0.559,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 10
+        },
+        {
+          "nome": "M.Wilson",
+          "alvos": 6
+        },
+        {
+          "nome": "M.Harrison",
+          "alvos": 5
+        }
+      ],
+      "com_motion": {
+        "alvos": 14,
+        "epa": 0.389,
+        "completos": 0.5
+      },
+      "sem_motion": {
+        "alvos": 20,
+        "epa": 0.558,
+        "completos": 0.6
+      }
+    },
+    {
+      "faixa": "médio (10-19)",
+      "lado": "right",
+      "alvos": 55,
+      "epa": 0.222,
+      "completos": 0.509,
+      "top_receptores": [
+        {
+          "nome": "T.McBride",
+          "alvos": 16
+        },
+        {
+          "nome": "M.Harrison",
+          "alvos": 12
+        },
+        {
+          "nome": "M.Wilson",
+          "alvos": 9
+        }
+      ],
+      "com_motion": {
+        "alvos": 21,
+        "epa": 0.332,
+        "completos": 0.571
+      },
+      "sem_motion": {
+        "alvos": 34,
+        "epa": 0.154,
+        "completos": 0.471
+      }
+    },
+    {
+      "faixa": "longo (20+)",
+      "lado": "left",
+      "alvos": 27,
+      "epa": 0.198,
+      "completos": 0.333,
+      "top_receptores": [
+        {
+          "nome": "M.Harrison",
+          "alvos": 7
+        },
+        {
+          "nome": "M.Wilson",
+          "alvos": 7
+        },
+        {
+          "nome": "T.McBride",
+          "alvos": 4
+        }
+      ],
+      "com_motion": {
+        "alvos": 12,
+        "epa": -0.153,
+        "completos": 0.333
+      },
+      "sem_motion": {
+        "alvos": 15,
+        "epa": 0.479,
+        "completos": 0.333
+      }
+    },
+    {
+      "faixa": "longo (20+)",
+      "lado": "middle",
+      "alvos": 10,
+      "epa": -0.388,
+      "completos": 0.2,
+      "top_receptores": [
+        {
+          "nome": "M.Harrison",
+          "alvos": 4
+        },
+        {
+          "nome": "X.Weaver",
+          "alvos": 2
+        },
+        {
+          "nome": "T.McBride",
+          "alvos": 1
+        }
+      ],
+      "com_motion": {
+        "alvos": 4,
+        "epa": 0.182,
+        "completos": 0.25
+      },
+      "sem_motion": {
+        "alvos": 6,
+        "epa": -0.767,
+        "completos": 0.167
+      }
+    },
+    {
+      "faixa": "longo (20+)",
+      "lado": "right",
+      "alvos": 25,
+      "epa": 0.177,
+      "completos": 0.32,
+      "top_receptores": [
+        {
+          "nome": "Mi.Wilson",
+          "alvos": 6
+        },
+        {
+          "nome": "M.Harrison",
+          "alvos": 5
+        },
+        {
+          "nome": "T.McBride",
+          "alvos": 4
+        }
+      ],
+      "com_motion": {
+        "alvos": 11,
+        "epa": 0.377,
+        "completos": 0.364
+      },
+      "sem_motion": {
+        "alvos": 14,
+        "epa": 0.02,
+        "completos": 0.286
+      }
+    }
+  ]
+}

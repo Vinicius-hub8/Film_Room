@@ -1,0 +1,11 @@
+.previsao { margin-bottom: 2rem; }
+.escolha { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+.barra { display: flex; height: 36px; border-radius: 8px; overflow: hidden; margin: 1rem 0; color: white; font-weight: bold; }
+.barra-casa { background: #2e7d32; display: flex; align-items: center; padding-left: 10px; min-width: 60px; }
+.barra-fora { background: #455a64; flex: 1; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+.fatores { list-style: none; padding: 0; }
+.fatores li { margin-bottom: 0.8rem; }
+.fator-barra { height: 8px; background: #2a2d36; border-radius: 4px; margin-top: 4px; }
+.fator-casa { height: 100%; background: #2e7d32; border-radius: 4px; }
+.fator-fora { height: 100%; background: #78909c; border-radius: 4px; }
+.aviso { font-size: 0.8rem; opacity: 0.7; }

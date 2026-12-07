@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import './App.css'
+import Previsao from './Previsao'
 
 const FAIXAS = ['longo (20+)', 'médio (10-19)', 'curto (0-9)', 'atrás da linha']
 const LADOS = [
@@ -7,6 +8,7 @@ const LADOS = [
   { id: 'middle', nome: 'Meio' },
   { id: 'right', nome: 'Direita' },
 ]
+
 function corDoEpa(epa) {
   if (epa === null || epa === undefined) return '#2a2d36'
   const t = Math.max(0, Math.min(1, (epa + 1) / 2))
@@ -16,6 +18,7 @@ function corDoEpa(epa) {
 function fmt(n) {
   return n === null || n === undefined ? '-' : n.toFixed(2)
 }
+
 function Campo({ zonas, selecionada, onSelecionar }) {
   return (
     <div className="campo">
@@ -65,6 +68,7 @@ function Detalhe({ zona }) {
     </div>
   )
 }
+
 function App() {
   const [times, setTimes] = useState([])
   const [time, setTime] = useState('SEA')
@@ -84,14 +88,16 @@ function App() {
 
   return (
     <div className="app">
-      <h1>
-        Film Room:{' '}
+      <h1>Film Room</h1>
+      <Previsao />
+      <h2>
+        Mapa de zonas:{' '}
         <select value={time} onChange={(e) => setTime(e.target.value)}>
           {times.map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
-      </h1>
+      </h2>
       <div className="layout">
         <Campo zonas={dados.zonas} selecionada={selecionada} onSelecionar={setSelecionada} />
         <Detalhe zona={selecionada} />
@@ -99,4 +105,5 @@ function App() {
     </div>
   )
 }
+
 export default App

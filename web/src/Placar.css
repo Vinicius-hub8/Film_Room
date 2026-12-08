@@ -1,0 +1,149 @@
+.placar {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+
+.placar-lados {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.placar-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 230px;
+  padding: 20px 24px 22px;
+}
+
+.placar-lado-fora {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.placar-escolha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.placar-lado-fora .placar-escolha {
+  align-items: flex-end;
+}
+
+.placar-funcao {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.placar-select {
+  appearance: none;
+  max-width: 100%;
+  padding: 2px 26px 4px 0;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--fonte-titulo);
+  font-size: 1.7rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.placar-lado-fora .placar-select {
+  padding: 2px 0 4px 26px;
+  text-align: right;
+  text-align-last: right;
+}
+
+.placar-select option {
+  background: #ffffff;
+  color: #101c2b;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+}
+
+/* Setinha do seletor, na cor do texto do lado */
+.placar-escolha::after {
+  content: '';
+  position: absolute;
+  bottom: 14px;
+  right: 4px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  pointer-events: none;
+}
+
+.placar-lado-fora .placar-escolha::after {
+  right: auto;
+  left: 4px;
+}
+
+.placar-sigla {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(4rem, 15vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+
+.placar-prob {
+  padding: 20px 24px 24px;
+}
+
+.placar-numeros {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.placar-numero {
+  font-family: var(--fonte-titulo);
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.placar-numero:last-child {
+  text-align: right;
+}
+
+.placar-rotulo {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.placar-barra {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 10px 0 16px;
+}
+
+.placar-veredito {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .placar-lado {
+    min-height: 190px;
+    padding: 16px;
+  }
+
+  .placar-select {
+    font-size: 1.3rem;
+  }
+
+  .placar-prob {
+    padding: 16px;
+  }
+
+  .placar-numero {
+    font-size: 2.4rem;
+  }
+}

@@ -1,0 +1,140 @@
+.zonas {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.zonas-grade {
+  display: grid;
+  grid-template-columns: 9rem repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.zonas-cabecalho {
+  padding-bottom: 4px;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.zonas-faixa {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 8px;
+  line-height: 1.25;
+}
+
+.zonas-faixa span {
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+}
+
+.zonas-celula {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 84px;
+  padding: 6px;
+  border: 3px solid transparent;
+  border-radius: 0;
+}
+
+.zonas-celula strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zonas-celula span {
+  font-size: 0.8rem;
+}
+
+.zonas-celula-ativa {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.zonas-legenda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.zonas-gradiente {
+  flex: 0 0 140px;
+  height: 10px;
+}
+
+.zonas-detalhe h3 {
+  font-size: 1.6rem;
+}
+
+.zonas-detalhe h4 {
+  margin: 22px 0 8px;
+  font-size: 1.15rem;
+}
+
+.zonas-epa {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.zonas-epa-num {
+  font-family: var(--fonte-titulo);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zonas-lista {
+  display: grid;
+  gap: 4px;
+  max-width: 340px;
+}
+
+.zonas-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.zonas-vazio {
+  color: var(--tinta-suave);
+}
+
+.zonas-motion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.zonas-motion-num {
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 860px) {
+  .zonas {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .zonas-grade {
+    grid-template-columns: 6.5rem repeat(3, minmax(0, 1fr));
+  }
+}

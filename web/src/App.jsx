@@ -1,107 +1,117 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import Previsao from './Previsao'
+import Placar from './Placar'
+import Analise from './Analise'
+import Zonas from './Zonas'
+import Prancheta from './Prancheta'
+import { corTexto } from './escala'
+import { corDoTime, nomeDoTime } from './times'
 
-const FAIXAS = ['longo (20+)', 'médio (10-19)', 'curto (0-9)', 'atrás da linha']
-const LADOS = [
-  { id: 'left', nome: 'Esquerda' },
-  { id: 'middle', nome: 'Meio' },
-  { id: 'right', nome: 'Direita' },
-]
+// Carrega um arquivo JSON da pasta public e guarda o resultado ou o erro.
+function useJson(url) {
+  const [estado, setEstado] = useState({ dados: null, erro: false })
 
-function corDoEpa(epa) {
-  if (epa === null || epa === undefined) return '#2a2d36'
-  const t = Math.max(0, Math.min(1, (epa + 1) / 2))
-  return `hsl(${t * 120}, 55%, 35%)`
+  useEffect(() => {
+    let ativo = true
+    setEstado({ dados: null, erro: false })
+    fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error('arquivo não encontrado')
+        return r.json()
+      })
+      .then((dados) => ativo && setEstado({ dados, erro: false }))
+      .catch(() => ativo && setEstado({ dados: null, erro: true }))
+    return () => {
+      ativo = false
+    }
+  }, [url])
+
+  return estado
 }
 
-function fmt(n) {
-  return n === null || n === undefined ? '-' : n.toFixed(2)
-}
-
-function Campo({ zonas, selecionada, onSelecionar }) {
+function EscolhaDoTime({ casa, fora, foco, onFoco }) {
+  const opcoes = [
+    { id: 'casa', sigla: casa },
+    { id: 'fora', sigla: fora },
+  ]
   return (
-    <div className="campo">
-      <div></div>
-      {LADOS.map((l) => (
-        <div key={l.id} className="rotulo">{l.nome}</div>
-      ))}
-      {FAIXAS.map((faixa) => (
-        <Fragment key={faixa}>
-          <div className="rotulo">{faixa}</div>
-          {LADOS.map((l) => {
-            const z = zonas.find((x) => x.faixa === faixa && x.lado === l.id)
-            const ativa = selecionada && selecionada.faixa === faixa && selecionada.lado === l.id
-            return (
-              <button
-                key={faixa + l.id}
-                className={'zona' + (ativa ? ' ativa' : '')}
-                style={{ background: corDoEpa(z.epa) }}
-                onClick={() => onSelecionar(z)}
-              >
-                <strong>{fmt(z.epa)}</strong>
-                <span>{z.alvos} alvos</span>
-              </button>
-            )
-          })}
-        </Fragment>
-      ))}
-    </div>
-  )
-}
-
-function Detalhe({ zona }) {
-  if (!zona) return <p>Clique em uma zona do campo.</p>
-  return (
-    <div className="detalhe">
-      <h2>{zona.faixa} · {zona.lado}</h2>
-      <p>{zona.alvos} passes · EPA {fmt(zona.epa)} · {zona.completos !== null ? Math.round(zona.completos * 100) + '% completos' : '-'}</p>
-      <h3>Receptores mais visados</h3>
-      <ul>
-        {zona.top_receptores.map((r) => (
-          <li key={r.nome}>{r.nome}: {r.alvos}</li>
-        ))}
-      </ul>
-      <h3>Motion</h3>
-      <p>Com motion: EPA {fmt(zona.com_motion.epa)} ({zona.com_motion.alvos} passes)</p>
-      <p>Sem motion: EPA {fmt(zona.sem_motion.epa)} ({zona.sem_motion.alvos} passes)</p>
+    <div className="escolha" role="group" aria-label="Time analisado">
+      {opcoes.map((o) => {
+        const ativo = foco === o.id
+        const cor = corDoTime(o.sigla)
+        return (
+          <button
+            key={o.id}
+            type="button"
+            className={'escolha-botao' + (ativo ? ' escolha-botao-ativo' : '')}
+            style={ativo ? { background: cor, borderColor: cor, color: corTexto(cor) } : undefined}
+            aria-pressed={ativo}
+            onClick={() => onFoco(o.id)}
+          >
+            {nomeDoTime(o.sigla)}
+          </button>
+        )
+      })}
     </div>
   )
 }
 
 function App() {
-  const [times, setTimes] = useState([])
-  const [time, setTime] = useState('SEA')
-  const [dados, setDados] = useState(null)
-  const [selecionada, setSelecionada] = useState(null)
+  const previsoes = useJson('/previsoes.json')
+  const perfis = useJson('/perfis.json')
+  const [casa, setCasa] = useState('SEA')
+  const [fora, setFora] = useState('SF')
+  const [foco, setFoco] = useState('casa')
 
-  useEffect(() => {
-    fetch('/times.json').then((r) => r.json()).then(setTimes)
-  }, [])
-
-  useEffect(() => {
-    setSelecionada(null)
-    fetch(`/zonas_${time}.json`).then((r) => r.json()).then(setDados)
-  }, [time])
-
-  if (!dados) return <p>Carregando...</p>
+  const timeFoco = foco === 'casa' ? casa : fora
+  const zonas = useJson(`/zonas_${timeFoco}.json`)
+  const dados = previsoes.dados
 
   return (
     <div className="app">
-      <h1>Film Room</h1>
-      <Previsao />
-      <h2>
-        Mapa de zonas:{' '}
-        <select value={time} onChange={(e) => setTime(e.target.value)}>
-          {times.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
-      </h2>
-      <div className="layout">
-        <Campo zonas={dados.zonas} selecionada={selecionada} onSelecionar={setSelecionada} />
-        <Detalhe zona={selecionada} />
-      </div>
+      <header className="topo">
+        <h1>Film Room</h1>
+        <p>
+          Escolha um jogo da NFL e veja quem o modelo favorece, por quê, e onde cada ataque encontra espaço.
+          {dados ? ` Dados da temporada ${dados.temporada}.` : ''}
+        </p>
+      </header>
+
+      <main className="conteudo">
+        {previsoes.erro && (
+          <p className="aviso-erro">
+            Não encontrei o arquivo previsoes.json. Gere com gerar_previsoes no notebook 04 e atualize a página.
+          </p>
+        )}
+        {!dados && !previsoes.erro && <p className="aviso-carregando">Carregando as previsões...</p>}
+
+        {dados && (
+          <>
+            <Placar dados={dados} casa={casa} fora={fora} onCasa={setCasa} onFora={setFora} />
+            <Analise previsao={dados.previsoes[`${casa}_${fora}`]} perfis={perfis.dados} casa={casa} fora={fora} />
+
+            <section className="secao">
+              <div className="secao-topo">
+                <h2>Como o {nomeDoTime(timeFoco)} ataca</h2>
+                <EscolhaDoTime casa={casa} fora={fora} foco={foco} onFoco={setFoco} />
+              </div>
+              {zonas.erro && (
+                <p className="aviso-erro">
+                  Não encontrei zonas_{timeFoco}.json. Gere os arquivos de zonas no notebook 03 e atualize a página.
+                </p>
+              )}
+              {zonas.dados && (
+                <>
+                  <h3 className="secao-sub">Onde os passes vão e quanto rendem</h3>
+                  <Zonas key={timeFoco} zonas={zonas.dados.zonas} />
+                  <h3 className="secao-sub">Prancheta de rotas e motions</h3>
+                  <Prancheta key={timeFoco} zonas={zonas.dados.zonas} />
+                </>
+              )}
+            </section>
+          </>
+        )}
+      </main>
     </div>
   )
 }

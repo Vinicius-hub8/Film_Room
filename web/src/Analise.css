@@ -1,0 +1,139 @@
+.analise-secao {
+  padding-top: 14px;
+  border-top: 2px solid var(--tinta);
+}
+
+.analise-secao h2 {
+  font-size: 2rem;
+}
+
+.analise-intro {
+  max-width: 62ch;
+  margin: 6px 0 22px;
+  color: var(--tinta-suave);
+}
+
+/* Por que o modelo pensa assim */
+.fatores {
+  display: grid;
+  gap: 18px;
+}
+
+.fator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.fator-texto {
+  font-weight: 500;
+}
+
+.fator-quem {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.fator-eixo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 22px;
+  background: #e6ebef;
+}
+
+.fator-meia {
+  display: flex;
+}
+
+.fator-meia-esq {
+  justify-content: flex-end;
+  border-right: 2px solid var(--tinta);
+}
+
+.fator-meia span {
+  display: block;
+  height: 100%;
+}
+
+/* Forças e fraquezas */
+.perfis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.perfil {
+  padding-top: 14px;
+  border-top: 8px solid var(--linha);
+}
+
+.perfil h3 {
+  margin-bottom: 14px;
+  font-size: 1.6rem;
+}
+
+.perfil-grupo {
+  margin-bottom: 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--linha);
+}
+
+.perfil-grupo-forte {
+  border-left-color: var(--bom);
+}
+
+.perfil-grupo-fraco {
+  border-left-color: var(--ruim);
+}
+
+.perfil-grupo h4 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.perfil-grupo ul {
+  display: grid;
+  gap: 10px;
+}
+
+.perfil-item {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.perfil-posicao {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.perfil-nome {
+  display: block;
+  font-weight: 500;
+}
+
+.perfil-dado {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.perfil-vazio {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .fator {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .perfis {
+    grid-template-columns: 1fr;
+  }
+}

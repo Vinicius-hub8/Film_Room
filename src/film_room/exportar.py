@@ -5,8 +5,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from film_room.data import carregar_temporada
 from film_room.jogos import METRICAS, stats_por_time_jogo, tabela_jogos
 from film_room.modelo import FEATURES, adicionar_confrontos, treinar
+from film_room.perfil import perfil
 
 
 def medias_da_temporada(ano: int) -> pd.DataFrame:
@@ -51,5 +53,23 @@ def gerar_previsoes(anos_treino, ano_atual: int, destino: str) -> dict:
         "times": sorted(medias.index.tolist()),
         "previsoes": previsoes,
     }
+    Path(destino).write_text(json.dumps(saida, ensure_ascii=False), encoding="utf-8")
+    return saida
+
+
+def gerar_perfis(ano: int, destino: str, por_lado: int = 4) -> dict:
+    """Forças e fraquezas de cada time (do perfil.py) em JSON, para o app mostrar junto da previsão."""
+    df = carregar_temporada(ano, forcar=True)
+    colunas = ["lado", "metrica", "epa", "liga", "rank", "n_times", "jogadas"]
+    perfis = {}
+    for time in sorted(df["posteam"].dropna().unique()):
+        t = perfil(df, time)
+        fortes = t[t["classe"] == "FORÇA"].sort_values("rank").head(por_lado)
+        fracos = t[t["classe"] == "FRAQUEZA"].sort_values("rank", ascending=False).head(por_lado)
+        perfis[time] = {
+            "forcas": fortes[colunas].round(3).to_dict("records"),
+            "fraquezas": fracos[colunas].round(3).to_dict("records"),
+        }
+    saida = {"temporada": ano, "perfis": perfis}
     Path(destino).write_text(json.dumps(saida, ensure_ascii=False), encoding="utf-8")
     return saida

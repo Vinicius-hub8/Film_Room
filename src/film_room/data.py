@@ -10,10 +10,13 @@ COLUNAS_FTN = ["nflverse_game_id", "nflverse_play_id", "is_motion",
                "is_play_action", "is_screen_pass", "n_blitzers"]
 
 
-def carregar_temporada(ano: int) -> pd.DataFrame:
-    """Play-by-play (só passe/corrida com EPA) já unido ao charting da FTN."""
+def carregar_temporada(ano: int, forcar: bool = False) -> pd.DataFrame:
+    """Play-by-play (só passe/corrida com EPA) já unido ao charting da FTN.
+
+    Use forcar=True na temporada em andamento para ignorar o cache e pegar as semanas novas.
+    """
     cache = DATA_DIR / f"jogadas_{ano}.parquet"
-    if cache.exists():
+    if cache.exists() and not forcar:
         return pd.read_parquet(cache)
 
     pbp = nfl.load_pbp([ano]).to_pandas()

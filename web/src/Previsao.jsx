@@ -11,13 +11,44 @@ function textoDoFator(id, casa, fora) {
   return textos[id]
 }
 
+function ItemPerfil({ item }) {
+  return (
+    <li>
+      {item.lado}: {item.metrica} ({item.rank}º de {item.n_times})
+    </li>
+  )
+}
+
+function Perfil({ time, perfil }) {
+  if (!perfil) return null
+  return (
+    <div className="perfil">
+      <h4>{time}</h4>
+      <p className="rotulo-forca">Pontos fortes</p>
+      <ul>
+        {perfil.forcas.length
+          ? perfil.forcas.map((i) => <ItemPerfil key={i.lado + i.metrica} item={i} />)
+          : <li>nenhum destaque</li>}
+      </ul>
+      <p className="rotulo-fraqueza">Pontos fracos</p>
+      <ul>
+        {perfil.fraquezas.length
+          ? perfil.fraquezas.map((i) => <ItemPerfil key={i.lado + i.metrica} item={i} />)
+          : <li>nenhum destaque</li>}
+      </ul>
+    </div>
+  )
+}
+
 export default function Previsao() {
   const [dados, setDados] = useState(null)
+  const [perfis, setPerfis] = useState(null)
   const [casa, setCasa] = useState('SEA')
   const [fora, setFora] = useState('SF')
 
   useEffect(() => {
     fetch('/previsoes.json').then((r) => r.json()).then(setDados)
+    fetch('/perfis.json').then((r) => r.json()).then(setPerfis).catch(() => setPerfis(null))
   }, [])
 
   if (!dados) return <p>Carregando previsões...</p>
@@ -69,6 +100,15 @@ export default function Previsao() {
             </li>
           ))}
         </ul>
+        {perfis && (
+          <>
+            <h3>Forças e fraquezas</h3>
+            <div className="perfis">
+              <Perfil time={casa} perfil={perfis.perfis[casa]} />
+              <Perfil time={fora} perfil={perfis.perfis[fora]} />
+            </div>
+          </>
+        )}
         <p className="aviso">
           Modelo simples, baseado no desempenho médio dos times na temporada {dados.temporada}. Não considera lesões, quarterback nem descanso.
         </p>

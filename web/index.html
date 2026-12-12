@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Film Room</title>
+    <script>
+      // Aplica o tema salvo antes de a página aparecer, para não piscar claro e depois escuro.
+      try {
+        var t = localStorage.getItem('tema')
+        if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

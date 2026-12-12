@@ -1,0 +1,72 @@
+.desempenho-titulo {
+  font-size: 2.2rem;
+}
+
+.destaques {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 820px;
+  margin: 8px 0 22px;
+}
+
+.destaque-num {
+  font-family: var(--fonte-titulo);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.destaque-num-suave {
+  color: var(--tinta-suave);
+}
+
+.desempenho-honesto {
+  max-width: 68ch;
+  padding-left: 14px;
+  border-left: 4px solid var(--tinta);
+}
+
+.desempenho-tabela {
+  width: 100%;
+  max-width: 820px;
+  border-collapse: collapse;
+}
+
+.desempenho-tabela th,
+.desempenho-tabela td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+}
+
+.desempenho-tabela thead th {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.desempenho-tabela tbody th {
+  font-weight: 500;
+}
+
+.desempenho-barra {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--trilho);
+}
+
+.desempenho-barra span {
+  display: block;
+  height: 100%;
+  background: var(--bom);
+}
+
+@media (max-width: 640px) {
+  .destaques {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

@@ -1,0 +1,85 @@
+name: Atualizar dados e publicar o site
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # todo dia às 09:00 UTC, que é 06:00 em Brasília
+  workflow_dispatch:       # permite rodar na mão pela aba Actions
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/atualizar.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: film-room
+  cancel-in-progress: false
+
+jobs:
+  dados:
+    # Nos pushes de código só republica o site; os dados são refeitos todo dia ou na mão.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: pip install nflreadpy pandas pyarrow matplotlib scikit-learn
+
+      - name: Atualizar os arquivos de dados
+        run: python scripts/atualizar.py
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name "film-room-bot"
+          git config user.email "film-room-bot@users.noreply.github.com"
+          git add web/public
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança nos dados."
+          else
+            git commit -m "dados: atualização automática de $(date -u +%F)"
+            git pull --rebase origin main
+            git push
+          fi
+
+  site:
+    needs: dados
+    if: ${{ always() && (needs.dados.result == 'success' || needs.dados.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar e construir o site
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

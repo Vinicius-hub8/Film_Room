@@ -1,114 +1,143 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import Placar from './Placar'
-import Analise from './Analise'
-import Zonas from './Zonas'
-import Prancheta from './Prancheta'
-import { corTexto } from './escala'
-import { corDoTime, nomeDoTime } from './times'
+import useJson from './useJson'
+import Jogos from './Jogos'
+import JogoDetalhe from './JogoDetalhe'
+import Comparar from './Comparar'
+import Desempenho from './Desempenho'
 
-// Carrega um arquivo JSON da pasta public e guarda o resultado ou o erro.
-function useJson(url) {
-  const [estado, setEstado] = useState({ dados: null, erro: false })
-
-  useEffect(() => {
-    let ativo = true
-    setEstado({ dados: null, erro: false })
-    fetch(url)
-      .then((r) => {
-        if (!r.ok) throw new Error('arquivo não encontrado')
-        return r.json()
-      })
-      .then((dados) => ativo && setEstado({ dados, erro: false }))
-      .catch(() => ativo && setEstado({ dados: null, erro: true }))
-    return () => {
-      ativo = false
-    }
-  }, [url])
-
-  return estado
+function temaSalvo() {
+  try {
+    const t = localStorage.getItem('tema')
+    return t === 'claro' || t === 'escuro' ? t : null
+  } catch {
+    return null
+  }
 }
 
-function EscolhaDoTime({ casa, fora, foco, onFoco }) {
-  const opcoes = [
-    { id: 'casa', sigla: casa },
-    { id: 'fora', sigla: fora },
-  ]
+function BotaoTema() {
+  // null = segue o tema do sistema
+  const [escolha, setEscolha] = useState(temaSalvo)
+  const sistemaEscuro = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const atual = escolha || (sistemaEscuro ? 'escuro' : 'claro')
+
+  useEffect(() => {
+    if (escolha) document.documentElement.dataset.tema = escolha
+    else delete document.documentElement.dataset.tema
+  }, [escolha])
+
+  function alternar() {
+    const novo = atual === 'escuro' ? 'claro' : 'escuro'
+    setEscolha(novo)
+    try {
+      localStorage.setItem('tema', novo)
+    } catch {
+      // sem armazenamento disponível: o tema vale só nesta visita
+    }
+  }
+
   return (
-    <div className="escolha" role="group" aria-label="Time analisado">
-      {opcoes.map((o) => {
-        const ativo = foco === o.id
-        const cor = corDoTime(o.sigla)
-        return (
-          <button
-            key={o.id}
-            type="button"
-            className={'escolha-botao' + (ativo ? ' escolha-botao-ativo' : '')}
-            style={ativo ? { background: cor, borderColor: cor, color: corTexto(cor) } : undefined}
-            aria-pressed={ativo}
-            onClick={() => onFoco(o.id)}
-          >
-            {nomeDoTime(o.sigla)}
-          </button>
-        )
-      })}
-    </div>
+    <button type="button" className="tema-botao" onClick={alternar} aria-pressed={atual === 'escuro'}>
+      {atual === 'escuro' ? 'Tema claro' : 'Tema escuro'}
+    </button>
   )
 }
 
 function App() {
-  const previsoes = useJson('/previsoes.json')
+  const [tela, setTela] = useState('jogos')
+  const [jogoAberto, setJogoAberto] = useState(null)
+  const [temporada, setTemporada] = useState(null) // null = temporada atual
+  const semanas = useJson(temporada ? `/historico/semanas_${temporada}.json` : '/semanas.json')
+  const desempenho = useJson('/desempenho.json')
   const perfis = useJson('/perfis.json')
-  const [casa, setCasa] = useState('SEA')
-  const [fora, setFora] = useState('SF')
-  const [foco, setFoco] = useState('casa')
+  const rotas = useJson('/rotas.json')
 
-  const timeFoco = foco === 'casa' ? casa : fora
-  const zonas = useJson(`/zonas_${timeFoco}.json`)
-  const dados = previsoes.dados
+  const abas = [
+    { id: 'jogos', nome: 'Jogos da semana' },
+    { id: 'comparar', nome: 'Comparar times' },
+    { id: 'desempenho', nome: 'Desempenho do modelo' },
+  ]
+
+  const atual = desempenho.dados ? desempenho.dados.temporada_atual : null
+  const temporadas = desempenho.dados
+    ? [atual, ...desempenho.dados.temporadas.filter((t) => !t.parcial).map((t) => t.temporada).reverse()]
+    : []
+
+  function escolherTemporada(ano) {
+    setTemporada(ano === atual ? null : ano)
+    setJogoAberto(null)
+  }
+
+  function verTemporada(ano) {
+    escolherTemporada(ano)
+    setTela('jogos')
+  }
 
   return (
     <div className="app">
       <header className="topo">
-        <h1>Film Room</h1>
+        <div className="topo-linha">
+          <h1>Film Room</h1>
+          <BotaoTema />
+        </div>
         <p>
-          Escolha um jogo da NFL e veja quem o modelo favorece, por quê, e onde cada ataque encontra espaço.
-          {dados ? ` Dados da temporada ${dados.temporada}.` : ''}
+          Previsões dos jogos da NFL com o porquê de cada uma, o que decidiu os jogos já disputados e onde cada ataque
+          encontra espaço.
+          {semanas.dados ? ` Temporada ${semanas.dados.temporada}.` : ''}
         </p>
+        <nav className="nav" aria-label="Telas">
+          {abas.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              className={'nav-botao' + (tela === a.id ? ' nav-botao-ativo' : '')}
+              aria-pressed={tela === a.id}
+              onClick={() => setTela(a.id)}
+            >
+              {a.nome}
+            </button>
+          ))}
+        </nav>
       </header>
 
-      <main className="conteudo">
-        {previsoes.erro && (
-          <p className="aviso-erro">
-            Não encontrei o arquivo previsoes.json. Gere com gerar_previsoes no notebook 04 e atualize a página.
-          </p>
-        )}
-        {!dados && !previsoes.erro && <p className="aviso-carregando">Carregando as previsões...</p>}
-
-        {dados && (
+      <main>
+        {tela === 'jogos' && (
           <>
-            <Placar dados={dados} casa={casa} fora={fora} onCasa={setCasa} onFora={setFora} />
-            <Analise previsao={dados.previsoes[`${casa}_${fora}`]} perfis={perfis.dados} casa={casa} fora={fora} />
-
-            <section className="secao">
-              <div className="secao-topo">
-                <h2>Como o {nomeDoTime(timeFoco)} ataca</h2>
-                <EscolhaDoTime casa={casa} fora={fora} foco={foco} onFoco={setFoco} />
-              </div>
-              {zonas.erro && (
-                <p className="aviso-erro">
-                  Não encontrei zonas_{timeFoco}.json. Gere os arquivos de zonas no notebook 03 e atualize a página.
-                </p>
-              )}
-              {zonas.dados && (
-                <>
-                  <h3 className="secao-sub">Onde os passes vão e quanto rendem</h3>
-                  <Zonas key={timeFoco} zonas={zonas.dados.zonas} />
-                  <h3 className="secao-sub">Prancheta de rotas e motions</h3>
-                  <Prancheta key={timeFoco} zonas={zonas.dados.zonas} />
-                </>
-              )}
-            </section>
+            {semanas.erro && (
+              <p className="aviso-erro">
+                Não encontrei o arquivo semanas.json. Gere com gerar_semanas no notebook e atualize a página.
+              </p>
+            )}
+            {!semanas.dados && !semanas.erro && <p className="aviso-carregando">Carregando os jogos...</p>}
+            {semanas.dados && jogoAberto && (
+              <JogoDetalhe
+                jogo={jogoAberto}
+                perfis={perfis}
+                rotas={rotas}
+                onVoltar={() => setJogoAberto(null)}
+                historico={Boolean(semanas.dados.historico)}
+              />
+            )}
+            {semanas.dados && !jogoAberto && (
+              <Jogos
+                key={semanas.dados.temporada}
+                dados={semanas.dados}
+                onAbrir={setJogoAberto}
+                temporadas={temporadas}
+                onTemporada={escolherTemporada}
+              />
+            )}
+          </>
+        )}
+        {tela === 'comparar' && <Comparar perfis={perfis} rotas={rotas} />}
+        {tela === 'desempenho' && (
+          <>
+            {desempenho.erro && (
+              <p className="aviso-erro">
+                Não encontrei o arquivo desempenho.json. Rode o atualizar.py e atualize a página.
+              </p>
+            )}
+            {desempenho.dados && <Desempenho dados={desempenho.dados} onVerTemporada={verTemporada} />}
           </>
         )}
       </main>

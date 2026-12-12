@@ -4,6 +4,8 @@
   --tinta: #101c2b;
   --tinta-suave: #4a5868;
   --linha: #d3dae1;
+  --realce: #e8edf1;
+  --trilho: #e1e7ec;
   --gramado: #234a33;
   --bom: #1f8a70;
   --ruim: #d9552b;
@@ -11,6 +13,37 @@
   --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --fonte-texto: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
+}
+
+/* Tema escuro: escolhido no botão do topo ou, sem escolha, o do sistema */
+:root[data-tema='escuro'] {
+  --papel: #0f1722;
+  --superficie: #17212e;
+  --tinta: #e8edf2;
+  --tinta-suave: #9fb0c1;
+  --linha: #2b3a4b;
+  --realce: #1f2d3d;
+  --trilho: #26364a;
+  --bom: #3dbb98;
+  --ruim: #f0825a;
+  --foco: #7db0ff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --papel: #0f1722;
+    --superficie: #17212e;
+    --tinta: #e8edf2;
+    --tinta-suave: #9fb0c1;
+    --linha: #2b3a4b;
+    --realce: #1f2d3d;
+    --trilho: #26364a;
+    --bom: #3dbb98;
+    --ruim: #f0825a;
+    --foco: #7db0ff;
+    color-scheme: dark;
+  }
 }
 
 *,

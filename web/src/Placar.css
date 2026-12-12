@@ -147,3 +147,41 @@
     font-size: 2.4rem;
   }
 }
+
+.placar-fixo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.placar-lado-fora .placar-fixo {
+  align-items: flex-end;
+}
+
+.placar-nome {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.placar-resultado {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.placar-final {
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.placar-barra span {
+  box-shadow: 0 0 0 1px var(--linha);
+}
+
+.placar-nota {
+  margin-top: 8px;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}

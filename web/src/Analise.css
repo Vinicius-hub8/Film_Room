@@ -39,7 +39,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 22px;
-  background: #e6ebef;
+  background: var(--trilho);
 }
 
 .fator-meia {
@@ -136,4 +136,112 @@
   .perfis {
     grid-template-columns: 1fr;
   }
+}
+
+/* Como o modelo chegou na porcentagem */
+.passos {
+  display: grid;
+  gap: 4px;
+  max-width: 780px;
+}
+
+.passo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.passo-extremo {
+  grid-template-columns: 1fr;
+  padding: 14px 12px;
+  border-bottom: 0;
+  background: var(--realce);
+}
+
+.passo-texto {
+  font-weight: 500;
+}
+
+.passo-extremo .passo-texto {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.passo-detalhe {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.analise-nota {
+  max-width: 66ch;
+  margin-top: 16px;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+/* O que o modelo vê */
+.visto-tabela {
+  width: 100%;
+  max-width: 780px;
+  border-collapse: collapse;
+}
+
+.visto-tabela th,
+.visto-tabela td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.visto-tabela thead th {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.visto-tabela tbody th {
+  font-weight: 500;
+}
+
+.visto-dica {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.visto-pos {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.visto-melhor {
+  font-weight: 700;
+}
+
+.visto-resumo {
+  max-width: 66ch;
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--tinta);
+}
+
+@media (max-width: 760px) {
+  .passo {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.fator-meia span {
+  box-shadow: 0 0 0 1px var(--linha);
+}
+
+.visto-recente {
+  margin-top: 2px;
 }

@@ -1,0 +1,47 @@
+.posjogo-motivos {
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+  margin-bottom: 26px;
+}
+
+.posjogo-motivos li {
+  padding-left: 14px;
+  border-left: 4px solid var(--bom);
+}
+
+.posjogo-tabela {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.posjogo-tabela th,
+.posjogo-tabela td {
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+}
+
+.posjogo-tabela thead th {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.posjogo-tabela tbody th {
+  font-weight: 400;
+}
+
+.posjogo-melhor {
+  font-weight: 700;
+}
+
+.posjogo-aviso {
+  max-width: 66ch;
+  margin-top: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}

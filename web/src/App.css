@@ -76,7 +76,7 @@
   max-width: 62ch;
   padding: 12px 16px;
   border-left: 4px solid var(--ruim);
-  background: #ffffff;
+  background: var(--superficie);
 }
 
 .aviso-carregando {
@@ -91,4 +91,47 @@
   .conteudo {
     gap: 44px;
   }
+}
+
+.nav {
+  display: flex;
+  margin-top: 20px;
+}
+
+.nav-botao {
+  padding: 10px 20px;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  font-weight: 500;
+}
+
+.nav-botao + .nav-botao {
+  border-left-width: 0;
+}
+
+.nav-botao-ativo {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.voltar {
+  padding: 8px 14px;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  font-weight: 500;
+}
+
+.topo-linha {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tema-botao {
+  padding: 8px 14px;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
 }

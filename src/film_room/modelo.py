@@ -120,8 +120,3 @@ def pontos_percentuais(clf, X: pd.DataFrame):
     inclinacao = np.where(grande, (pf - p0) / np.where(grande, dif, 1.0), p0 * (1 - p0))
     return float(p0), pf, c * inclinacao[:, None] * 100
 
-
-def explicar(clf, linha: pd.DataFrame) -> pd.Series:
-    """Contribuição de cada fator para a previsão (positivo favorece a casa)."""
-    linha = adicionar_confrontos(linha)
-    return pd.Series(contribuicoes(clf, linha)[0], index=FEATURES).sort_values()

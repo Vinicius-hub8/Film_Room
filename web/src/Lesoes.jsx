@@ -41,14 +41,15 @@ export default function Lesoes({ lesoes, casa, fora, finalizado }) {
       <h2>Lesões</h2>
       {lesoes.disponivel ? (
         <p className="analise-intro">
-          Boletim de lesões da semana{finalizado ? ' (como estava antes do jogo)' : ''}. As lesões não entram direto na
-          conta do modelo, mas a linha de aposta já as leva em conta, e é por ela que o efeito chega à previsão.
+          Boletim de lesões da semana{finalizado ? ' (como estava antes do jogo)' : ''}. No modelo principal as lesões
+          chegam à previsão pela linha de aposta, que já as leva em conta. A segunda leitura, só com confrontos de EPA,
+          conta de forma direta o quarterback titular fora e os desfalques de ataque e defesa.
         </p>
       ) : (
         <p className="analise-intro">
-          O boletim final desta semana ainda não saiu (a NFL divulga na sexta-feira). As lesões não entram direto na conta
-          do modelo, mas a linha de aposta, que sai perto do jogo, já as leva em conta. Quem apenas não treinou aparece
-          só como informação.
+          O boletim final desta semana ainda não saiu (a NFL divulga na sexta-feira). No modelo principal as lesões
+          chegam pela linha de aposta, que sai perto do jogo e já as leva em conta. Quem apenas não treinou aparece só
+          como informação.
         </p>
       )}
       {temLista ? (

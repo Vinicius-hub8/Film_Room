@@ -80,6 +80,8 @@
 .jogo-cor {
   flex: 0 0 10px;
   align-self: stretch;
+  /* contorno sutil: times de cor escura (LV, CHI, CLE) não somem no tema escuro */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 30%, transparent);
 }
 
 .jogo-sigla {

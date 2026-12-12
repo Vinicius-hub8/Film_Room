@@ -177,6 +177,7 @@
 }
 
 .placar-barra span {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 30%, transparent);
   box-shadow: 0 0 0 1px var(--linha);
 }
 

@@ -1,4 +1,6 @@
-import pandas as pd 
+import json
+
+import pandas as pd
 import matplotlib.pyplot as plt
 
 BINS = [-100, -1, 9, 19, 100]
@@ -39,7 +41,6 @@ def mapa_calor(df, jogador, motion=None, titulo=None):
     plt.close(fig)
     return fig
 
-import json
 def _resumo(g):
     """Resumo de um grupo de passes: alvos, EPA médio e % de completos."""
     if len(g) == 0:

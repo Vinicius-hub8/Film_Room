@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { corDoTime, nomeDoTime } from './times'
 import './Jogos.css'
 
@@ -27,10 +26,16 @@ function Time({ sigla, lado }) {
   )
 }
 
+// true/false se o jogo já foi disputado e tinha previsão; null caso contrário
+function acertouDe(jogo) {
+  if (jogo.acertou !== undefined) return jogo.acertou
+  return jogo.pos_jogo ? jogo.pos_jogo.previsao_acertou : null
+}
+
 function Linha({ jogo, onAbrir }) {
   const p = jogo.previsao
   const pCasa = p ? Math.round(p.prob_casa * 100) : null
-  const acertou = jogo.acertou !== undefined ? jogo.acertou : jogo.pos_jogo ? jogo.pos_jogo.previsao_acertou : null
+  const acertou = acertouDe(jogo)
 
   return (
     <button type="button" className="jogo" onClick={() => onAbrir(jogo)}>
@@ -67,9 +72,10 @@ function Linha({ jogo, onAbrir }) {
   )
 }
 
-export default function Jogos({ dados, onAbrir, temporadas = [], onTemporada }) {
-  const [semana, setSemana] = useState(dados.semana_atual)
+export default function Jogos({ dados, semana: semanaEscolhida, onSemana, onAbrir, temporadas = [], onTemporada }) {
   const semanas = [...new Set(dados.jogos.map((j) => j.semana))].sort((a, b) => a - b)
+  // sem semana na URL (ou com uma que não existe) abre na semana atual
+  const semana = semanas.includes(semanaEscolhida) ? semanaEscolhida : dados.semana_atual
   const jogos = dados.jogos.filter((j) => j.semana === semana)
 
   const porDia = []
@@ -79,7 +85,6 @@ export default function Jogos({ dados, onAbrir, temporadas = [], onTemporada }) 
     else porDia.push({ data: j.data, jogos: [j] })
   }
 
-  const acertouDe = (g) => (g.acertou !== undefined ? g.acertou : g.pos_jogo ? g.pos_jogo.previsao_acertou : null)
   const comPrevisao = jogos.filter((g) => acertouDe(g) !== null && acertouDe(g) !== undefined)
   const certas = comPrevisao.filter((g) => acertouDe(g)).length
   const indice = semanas.indexOf(semana)
@@ -107,17 +112,17 @@ export default function Jogos({ dados, onAbrir, temporadas = [], onTemporada }) 
       <div className="semana-topo">
         <h2>{rotuloDaSemana(dados.jogos, semana)}</h2>
         <div className="semana-controles">
-          <button type="button" disabled={indice <= 0} onClick={() => setSemana(semanas[indice - 1])}>
+          <button type="button" disabled={indice <= 0} onClick={() => onSemana(semanas[indice - 1])}>
             Rodada anterior
           </button>
-          <select value={semana} onChange={(e) => setSemana(Number(e.target.value))} aria-label="Escolher rodada">
+          <select value={semana} onChange={(e) => onSemana(Number(e.target.value))} aria-label="Escolher rodada">
             {semanas.map((s) => (
               <option key={s} value={s}>
                 {rotuloDaSemana(dados.jogos, s)}
               </option>
             ))}
           </select>
-          <button type="button" disabled={indice >= semanas.length - 1} onClick={() => setSemana(semanas[indice + 1])}>
+          <button type="button" disabled={indice >= semanas.length - 1} onClick={() => onSemana(semanas[indice + 1])}>
             Próxima rodada
           </button>
         </div>

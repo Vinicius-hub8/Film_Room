@@ -12,10 +12,9 @@ on:
       - 'scripts/**'
       - '.github/workflows/atualizar.yml'
 
+# Cada job pede só o que precisa (veja "permissions" dentro dele)
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: film-room
@@ -27,15 +26,19 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write   # para o bot salvar os dados novos no repositório
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Instalar dependências
-        run: pip install nflreadpy pandas pyarrow matplotlib scikit-learn
+        run: pip install -r requirements.txt
 
       - name: Atualizar os arquivos de dados
         run: python scripts/atualizar.py
@@ -57,6 +60,10 @@ jobs:
     needs: dados
     if: ${{ always() && (needs.dados.result == 'success' || needs.dados.result == 'skipped') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write      # publicar no GitHub Pages
+      id-token: write   # exigido pelo deploy-pages
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

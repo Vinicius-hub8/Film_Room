@@ -47,7 +47,7 @@ export default function AtaqueDoTime({ casa, fora, rotas }) {
 
       {zonas.erro && (
         <p className="aviso-erro">
-          Não encontrei zonas_{time}.json. Gere os arquivos de zonas no notebook 03 e atualize a página.
+          Não consegui carregar os dados de ataque do {nomeDoTime(time)}. Atualize a página ou tente de novo em alguns minutos.
         </p>
       )}
       {zonas.dados && (

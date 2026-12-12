@@ -30,6 +30,3 @@ def carregar_temporada(ano: int, forcar: bool = False) -> pd.DataFrame:
     pbp.to_parquet(cache)
     return pbp
 
-
-def carregar_temporadas(anos) -> pd.DataFrame:
-    return pd.concat([carregar_temporada(a) for a in anos], ignore_index=True)

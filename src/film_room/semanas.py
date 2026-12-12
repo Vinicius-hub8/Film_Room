@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from film_room import fatorcasa as fc
+from film_room.horario import para_brasilia
 from film_room.data import DATA_DIR
 from film_room.lesoes import boletim, detalhes, features_de_boletim, semanas_com_boletim
 from film_room.jogos import METRICAS, mistura_com_anterior, stats_por_time_jogo, tabela_jogos
@@ -222,13 +223,14 @@ def gerar_semanas(anos_treino, ano: int, destino: str) -> dict:
             motivo_sem = "Sem dados suficientes de um dos times para prever este jogo."
 
         finalizado = not pd.isna(j.home_score)
+        data_br, hora_br = para_brasilia(j.gameday, None if pd.isna(j.gametime) else j.gametime)
         item = {
             "id": j.game_id,
             "semana": int(j.week),
             "tipo": j.game_type,
             "neutro": j.location == "Neutral",
-            "data": str(j.gameday),
-            "hora": None if pd.isna(j.gametime) else str(j.gametime),
+            "data": data_br,
+            "hora": hora_br,
             "casa": j.home_team,
             "fora": j.away_team,
             "finalizado": bool(finalizado),

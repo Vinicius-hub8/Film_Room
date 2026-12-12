@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from film_room import fatorcasa as fc
+from film_room.horario import para_brasilia
 
 PRIMEIRA_TEMPORADA = 2016  # a mesma da referência de acerto do projeto Fator Casa
 FAIXAS = [(0.50, 0.55), (0.55, 0.60), (0.60, 0.65), (0.65, 0.70), (0.70, 0.75), (0.75, 0.80), (0.80, 1.01)]
@@ -46,6 +47,7 @@ def gerar_historico(ano_atual: int, pasta: str, forcar: bool = False) -> dict:
         for r in cal.itertuples():
             p = previsoes.get(r.game_id)
             finalizado = not pd.isna(r.home_score)
+            data_br, hora_br = para_brasilia(r.gameday, None if pd.isna(r.gametime) else r.gametime)
             if finalizado and p is not None:
                 ok = _acertou(p["prob_casa"], r.home_score, r.away_score)
                 linhas.append({
@@ -56,8 +58,8 @@ def gerar_historico(ano_atual: int, pasta: str, forcar: bool = False) -> dict:
             if ano < ano_atual:
                 itens.append({
                     "id": r.game_id, "semana": int(r.week), "tipo": r.game_type, "neutro": r.location == "Neutral",
-                    "data": str(r.gameday.date()),
-                    "hora": None if pd.isna(r.gametime) else str(r.gametime),
+                    "data": data_br,
+                    "hora": hora_br,
                     "casa": r.home_team, "fora": r.away_team, "finalizado": bool(finalizado),
                     "placar": {"casa": int(r.home_score), "fora": int(r.away_score)} if finalizado else None,
                     "previsao": p, "confrontos": None, "lesoes": None, "pos_jogo": None,

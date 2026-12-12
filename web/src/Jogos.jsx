@@ -124,8 +124,7 @@ export default function Jogos({ dados, onAbrir, temporadas = [], onTemporada }) 
       </div>
 
       <p className="semana-intro">
-        Clique em um jogo para ver a previsão, o porquê e, se ele já aconteceu, o que decidiu o resultado. Horários no
-        fuso do leste dos EUA.
+        Clique em um jogo para ver a previsão, o porquê e, se ele já aconteceu, o que decidiu o resultado. Horários de Brasília.
         {comPrevisao.length > 0
           ? ` Nesta semana o modelo acertou ${certas} de ${comPrevisao.length} jogos já disputados.`
           : ''}

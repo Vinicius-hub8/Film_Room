@@ -38,24 +38,53 @@ def carregar_jogos(ano_final: int) -> pd.DataFrame:
     return j.sort_values(["gameday", "game_id"]).reset_index(drop=True)
 
 
-def calcular_elo(jg: pd.DataFrame):
-    """Elo ANTES de cada jogo (sem vazamento), mais o Elo atual de cada time."""
+def calcular_elo(jg: pd.DataFrame, k: float = None, vantagem_casa: float = None, regressao: float = None):
+    """Elo ANTES de cada jogo (sem vazamento), mais o Elo atual de cada time.
+
+    k, vantagem_casa e regressao usam os valores do projeto quando não são informados; ajustar_elo()
+    os recebe para testar combinações.
+    """
+    k = ELO_K if k is None else k
+    vantagem_casa = ELO_CASA if vantagem_casa is None else vantagem_casa
+    regressao = ELO_REGRESSAO if regressao is None else regressao
     elo, h_elo, a_elo, ultima = {}, [], [], None
     for r in jg.itertuples():
         if ultima is not None and r.season != ultima:  # volta parte do caminho à média a cada temporada
             for t in elo:
-                elo[t] = (1 - ELO_REGRESSAO) * elo[t] + ELO_REGRESSAO * ELO_MEDIA
+                elo[t] = (1 - regressao) * elo[t] + regressao * ELO_MEDIA
         ultima = r.season
         eh, ea = elo.get(r.home_team, ELO_MEDIA), elo.get(r.away_team, ELO_MEDIA)
         h_elo.append(eh)
         a_elo.append(ea)
-        esperado = 1 / (1 + 10 ** (-((eh + ELO_CASA) - ea) / 400))
+        esperado = 1 / (1 + 10 ** (-((eh + vantagem_casa) - ea) / 400))
         margem = r.home_score - r.away_score
         resultado = 1.0 if margem > 0 else 0.0
-        ajuste = ELO_K * np.log(abs(margem) + 1) * (resultado - esperado)
+        ajuste = k * np.log(abs(margem) + 1) * (resultado - esperado)
         elo[r.home_team] = eh + ajuste
         elo[r.away_team] = ea - ajuste
     return np.array(h_elo), np.array(a_elo), elo
+
+
+def ajustar_elo(jogos: pd.DataFrame, ate: int = 2015, desde: int = 2010,
+                ks=(10, 15, 20, 25, 30), casas=(30, 48, 65), regressoes=(0.2, 0.33, 0.5)) -> pd.DataFrame:
+    """Testa combinações de parâmetros do Elo usando SÓ jogos até `ate` (nunca o período de teste).
+
+    A nota de cada combinação é o log-loss da chance de vitória que o próprio Elo dá, nos jogos de
+    `desde` a `ate` (os anos antes de `desde` servem só para o Elo "esquentar"). Menor é melhor.
+    """
+    jg = jogos[jogos["season"] <= ate].dropna(subset=["home_score", "away_score"])
+    jg = jg[jg["home_score"] != jg["away_score"]].sort_values(["gameday", "game_id"]).reset_index(drop=True)
+    y = (jg["home_score"] > jg["away_score"]).astype(int).values
+    avaliar = (jg["season"] >= desde).values
+    linhas = []
+    for k in ks:
+        for casa in casas:
+            for reg in regressoes:
+                h, a, _ = calcular_elo(jg, k=k, vantagem_casa=casa, regressao=reg)
+                p = np.clip(1 / (1 + 10 ** (-((h + casa) - a) / 400)), 1e-6, 1 - 1e-6)
+                ll = -np.mean(y[avaliar] * np.log(p[avaliar]) + (1 - y[avaliar]) * np.log(1 - p[avaliar]))
+                linhas.append({"k": k, "vantagem_casa": casa, "regressao": reg, "logloss": float(ll)})
+    return pd.DataFrame(linhas).sort_values("logloss").reset_index(drop=True)
 
 
 def medias_moveis(jogados: pd.DataFrame) -> pd.DataFrame:

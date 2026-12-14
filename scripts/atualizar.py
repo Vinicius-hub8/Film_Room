@@ -4,6 +4,7 @@ Uso:
     python scripts/atualizar.py                 # temporada atual, grava em web/public
     python scripts/atualizar.py --ano 2026
     python scripts/atualizar.py --forcar-rotas  # refaz também o arquivo de rotas
+    python scripts/atualizar.py --rapido        # só os jogos e placares (semanas.json); nada fora da temporada
 
 Roda sozinho todo dia pelo GitHub Actions (veja .github/workflows/atualizar.yml).
 """
@@ -18,24 +19,14 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 
+from film_room.avaliacao import gerar_avaliacao  # noqa: E402
+from film_room.calendario import em_temporada, montar_status, temporada_atual  # noqa: E402
 from film_room.data import carregar_temporada  # noqa: E402
 from film_room.exportar import gerar_perfis, gerar_previsoes  # noqa: E402
 from film_room.historico import gerar_historico  # noqa: E402
 from film_room.rotas import gerar_rotas  # noqa: E402
 from film_room.semanas import gerar_semanas  # noqa: E402
 from film_room.visuais import salvar_json, zonas_do_time  # noqa: E402
-
-
-def temporada_atual() -> int:
-    """A temporada de setembro a fevereiro pertence ao ano em que começou.
-
-    Entre março e o começo de setembro (fora de temporada) continua valendo a última, que já
-    terminou, porque a nova ainda não tem jogos nos dados.
-    """
-    hoje = datetime.date.today()
-    if hoje.month > 9 or (hoje.month == 9 and hoje.day >= 12):
-        return hoje.year
-    return hoje.year - 1
 
 
 def passo(nome, funcao, erros):
@@ -49,13 +40,28 @@ def passo(nome, funcao, erros):
         traceback.print_exc()
 
 
+def terminar(destino, ano, modo, erros):
+    """Grava o status (sempre, mesmo com falhas, para o site mostrar a verdade) e encerra com o código certo."""
+    status = montar_status(datetime.datetime.now(datetime.timezone.utc), ano, modo, erros)
+    (destino / "ultima-atualizacao.json").write_text(json.dumps(status, ensure_ascii=False), encoding="utf-8")
+    if erros:
+        print("Falharam: " + ", ".join(erros))
+        sys.exit(1)
+    print("Tudo atualizado.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ano", type=int, default=temporada_atual())
     ap.add_argument("--destino", default=str(RAIZ / "web" / "public"))
     ap.add_argument("--forcar-rotas", action="store_true")
     ap.add_argument("--forcar-historico", action="store_true", help="refaz também os arquivos das temporadas passadas")
+    ap.add_argument("--rapido", action="store_true", help="só semanas.json (jogos e placares); não faz nada fora da temporada")
     args = ap.parse_args()
+
+    if args.rapido and not em_temporada():
+        print("Fora da temporada: a atualização rápida não tem o que fazer.")
+        return
 
     ano = args.ano
     destino = Path(args.destino)
@@ -65,7 +71,10 @@ def main():
     print(f"Temporada {ano}, gravando em {destino}", flush=True)
 
     passo("semanas.json", lambda: gerar_semanas(treino, ano, str(destino / "semanas.json")), erros)
+    if args.rapido:
+        return terminar(destino, ano, "rapido", erros)
     passo("historico e desempenho", lambda: gerar_historico(ano, str(destino), forcar=args.forcar_historico), erros)
+    passo("avaliacao.json", lambda: gerar_avaliacao(ano, str(destino / "avaliacao.json")), erros)
     passo("previsoes.json", lambda: gerar_previsoes(treino, ano, str(destino / "previsoes.json")), erros)
     passo("perfis.json", lambda: gerar_perfis(ano, str(destino / "perfis.json")), erros)
 
@@ -95,10 +104,7 @@ def main():
 
     passo("rotas.json", rotas, erros)
 
-    if erros:
-        print("Falharam: " + ", ".join(erros))
-        sys.exit(1)
-    print("Tudo atualizado.")
+    terminar(destino, ano, "completo", erros)
 
 
 if __name__ == "__main__":

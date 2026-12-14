@@ -1,3 +1,4 @@
+import Voltar from './Voltar'
 import Placar from './Placar'
 import Analise from './Analise'
 import PosJogo from './PosJogo'
@@ -7,11 +8,7 @@ import AtaqueDoTime from './AtaqueDoTime'
 export default function JogoDetalhe({ jogo, perfis, rotas, onVoltar, historico = false }) {
   return (
     <div className="conteudo">
-      <div>
-        <button type="button" className="voltar" onClick={onVoltar}>
-          Voltar para a semana {jogo.semana}
-        </button>
-      </div>
+      <Voltar rotulo={`Voltar para a semana ${jogo.semana}`} onClick={onVoltar} />
 
       <Placar
         previsao={jogo.previsao}
@@ -41,6 +38,8 @@ export default function JogoDetalhe({ jogo, perfis, rotas, onVoltar, historico =
       {jogo.lesoes && <Lesoes lesoes={jogo.lesoes} casa={jogo.casa} fora={jogo.fora} finalizado={jogo.finalizado} />}
 
       {!historico && <AtaqueDoTime key={jogo.id} casa={jogo.casa} fora={jogo.fora} rotas={rotas} />}
+
+      <Voltar aoFundo rotulo={`Voltar para a semana ${jogo.semana}`} onClick={onVoltar} />
     </div>
   )
 }

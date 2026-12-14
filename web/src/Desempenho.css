@@ -64,6 +64,64 @@
   background: var(--bom);
 }
 
+.tabela-rolagem {
+  max-width: 820px;
+  overflow-x: auto;
+}
+
+.veredito {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.veredito-melhor {
+  color: var(--bom);
+}
+
+.veredito-pior {
+  color: var(--ruim);
+}
+
+.veredito-igual {
+  color: var(--tinta);
+}
+
+.desempenho-ic {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+}
+
+.grafico-calibracao {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 20px;
+}
+
+.grafico-grade {
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.grafico-diagonal {
+  stroke: var(--tinta-suave);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.grafico-ponto {
+  fill: var(--bom);
+  fill-opacity: 0.85;
+  stroke: var(--superficie);
+  stroke-width: 1.5;
+}
+
+.grafico-texto {
+  fill: var(--tinta-suave);
+  font-size: 11px;
+}
+
 @media (max-width: 640px) {
   .destaques {
     grid-template-columns: 1fr;

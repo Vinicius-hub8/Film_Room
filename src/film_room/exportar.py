@@ -10,7 +10,7 @@ from film_room.data import carregar_temporada
 from film_room.jogos import METRICAS, mistura_com_anterior, stats_por_time_jogo, tabela_jogos
 from film_room.modelo import FEATURES, adicionar_confrontos, contribuicoes, pontos_percentuais, treinar
 from film_room.lesoes import boletim, features_de_boletim, semanas_com_boletim
-from film_room.perfil import perfil
+from film_room.perfil import perfil, ranking_da_liga
 
 
 def medias_da_temporada(ano: int) -> pd.DataFrame:
@@ -99,10 +99,11 @@ def gerar_previsoes(anos_treino, ano_atual: int, destino: str) -> dict:
 def gerar_perfis(ano: int, destino: str, por_lado: int = 4) -> dict:
     """Forças e fraquezas de cada time (do perfil.py) em JSON, para o app mostrar junto da previsão."""
     df = carregar_temporada(ano, forcar=True)
-    colunas = ["lado", "metrica", "epa", "liga", "rank", "n_times", "jogadas"]
+    colunas = ["lado", "metrica", "epa", "epa_bruto", "liga", "rank", "n_times", "jogadas", "confianca"]
+    ranking = ranking_da_liga(df)  # a liga inteira é calculada uma vez só
     perfis = {}
     for time in sorted(df["posteam"].dropna().unique()):
-        t = perfil(df, time)
+        t = perfil(df, time, ranking=ranking)
         fortes = t[t["classe"] == "FORÇA"].sort_values("rank").head(por_lado)
         fracos = t[t["classe"] == "FRAQUEZA"].sort_values("rank", ascending=False).head(por_lado)
         perfis[time] = {

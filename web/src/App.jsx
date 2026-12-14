@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import useJson from './useJson'
-import { irPara, useRota } from './rota'
+import { irPara, useRota, voltar } from './rota'
+import { useAgora } from './tempo'
+import Voltar from './Voltar'
+import { AvisoDesatualizado, EsqueletoJogos, RodapeAtualizacao } from './Atualizacao'
 import Jogos from './Jogos'
 import JogoDetalhe from './JogoDetalhe'
 import Comparar from './Comparar'
@@ -44,8 +47,26 @@ function BotaoTema() {
   )
 }
 
+const CINCO_MINUTOS = 5 * 60 * 1000
+
+const NOME_DA_TELA = {
+  jogos: 'os jogos da semana',
+  comparar: 'comparar times',
+  desempenho: 'o desempenho do modelo',
+}
+
+function titulo(tela, jogo) {
+  if (tela === 'comparar') return 'Comparar times - Film Room'
+  if (tela === 'desempenho') return 'Desempenho do modelo - Film Room'
+  if (jogo) return `${jogo.fora} em ${jogo.casa} - Film Room`
+  return 'Jogos da semana - Film Room'
+}
+
 function App() {
-  const { tela, params } = useRota()
+  const { tela, params, podeVoltar, de } = useRota()
+  const agora = useAgora()
+  const [atualizando, setAtualizando] = useState(false)
+  const status = useJson('/ultima-atualizacao.json', { atualizarACada: CINCO_MINUTOS })
   const desempenho = useJson('/desempenho.json')
   const atual = desempenho.dados ? desempenho.dados.temporada_atual : null
 
@@ -55,9 +76,14 @@ function App() {
   const semanaDaUrl = params.get('s') ? Number(params.get('s')) : null
   const jogoId = params.get('j')
 
-  const semanas = useJson(temporada ? `/historico/semanas_${temporada}.json` : '/semanas.json')
-  const perfis = useJson('/perfis.json')
-  const rotas = useJson('/rotas.json')
+  // Só a temporada em andamento muda, então só ela é buscada de novo sozinha
+  const semanas = useJson(temporada ? `/historico/semanas_${temporada}.json` : '/semanas.json', {
+    atualizarACada: temporada ? 0 : CINCO_MINUTOS,
+  })
+  // Arquivos grandes: só são baixados quando a pessoa abre um jogo da temporada atual ou compara times
+  const precisaDeDetalhes = (Boolean(jogoId) && !temporada) || tela === 'comparar'
+  const perfis = useJson('/perfis.json', { ativo: precisaDeDetalhes })
+  const rotas = useJson('/rotas.json', { ativo: precisaDeDetalhes })
 
   const abas = [
     { id: 'jogos', nome: 'Jogos da semana' },
@@ -76,12 +102,21 @@ function App() {
     window.scrollTo(0, 0)
   }, [jogoId, tela])
 
+  useEffect(() => {
+    document.title = titulo(tela, jogoAberto)
+  }, [tela, jogoAberto])
+
   function paraTemporada(ano) {
     return ano === atual ? null : ano
   }
 
   function escolherTemporada(ano) {
     irPara('jogos', { t: paraTemporada(ano) })
+  }
+
+  // Vindo da aba Desempenho: o botão Voltar leva de volta para lá
+  function verTemporadaDoDesempenho(ano) {
+    irPara('jogos', { t: paraTemporada(ano) }, { de: 'desempenho' })
   }
 
   function mudarSemana(semana) {
@@ -92,13 +127,25 @@ function App() {
     irPara('jogos', { t: temporada, s: jogo.semana, j: jogo.id })
   }
 
-  function fecharJogo() {
-    irPara('jogos', { t: temporada, s: jogoAberto ? jogoAberto.semana : semanaDaUrl })
+  function listaDaSemana() {
+    irPara('jogos', { t: temporada, s: jogoAberto ? jogoAberto.semana : semanaDaUrl }, { substituir: true })
+  }
+
+  function voltarParaALista() {
+    voltar(listaDaSemana)
   }
 
   function mudarTimes(casa, fora) {
     irPara('comparar', { casa, fora }, { substituir: true })
   }
+
+  async function atualizarAgora() {
+    setAtualizando(true)
+    await Promise.all([semanas.recarregar(), status.recarregar()])
+    setAtualizando(false)
+  }
+
+  const veioDeOutraTela = podeVoltar && de && de !== tela
 
   return (
     <div className="app">
@@ -127,7 +174,12 @@ function App() {
         </nav>
       </header>
 
+      <AvisoDesatualizado status={status.dados} agora={agora} />
+
       <main>
+        {veioDeOutraTela && !jogoId && (
+          <Voltar rotulo={`Voltar para ${NOME_DA_TELA[de]}`} onClick={() => voltar(() => irPara(de))} />
+        )}
         {tela === 'jogos' && (
           <>
             {semanas.erro && (
@@ -135,15 +187,11 @@ function App() {
                 Não consegui carregar os jogos agora. Atualize a página ou tente de novo em alguns minutos.
               </p>
             )}
-            {!semanas.dados && !semanas.erro && (
-              <p className="aviso-carregando" role="status">
-                Carregando os jogos...
-              </p>
-            )}
+            {!semanas.dados && !semanas.erro && <EsqueletoJogos />}
             {semanas.dados && jogoId && !jogoAberto && (
               <p className="aviso-erro">
                 Não encontrei esse jogo nesta temporada.{' '}
-                <button type="button" className="link-botao" onClick={fecharJogo}>
+                <button type="button" className="link-botao" onClick={listaDaSemana}>
                   Ver os jogos da semana
                 </button>
               </p>
@@ -153,7 +201,7 @@ function App() {
                 jogo={jogoAberto}
                 perfis={perfis}
                 rotas={rotas}
-                onVoltar={fecharJogo}
+                onVoltar={voltarParaALista}
                 historico={Boolean(semanas.dados.historico)}
               />
             )}
@@ -186,10 +234,12 @@ function App() {
                 Não consegui carregar o desempenho do modelo agora. Atualize a página ou tente de novo em alguns minutos.
               </p>
             )}
-            {desempenho.dados && <Desempenho dados={desempenho.dados} onVerTemporada={escolherTemporada} />}
+            {desempenho.dados && <Desempenho dados={desempenho.dados} onVerTemporada={verTemporadaDoDesempenho} />}
           </>
         )}
       </main>
+
+      <RodapeAtualizacao status={status.dados} agora={agora} atualizando={atualizando} onAtualizar={atualizarAgora} />
     </div>
   )
 }

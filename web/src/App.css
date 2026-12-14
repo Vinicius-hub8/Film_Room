@@ -135,3 +135,64 @@
   font-weight: 500;
   white-space: nowrap;
 }
+
+/* Botão de voltar: no alto da página do jogo fica fixo, para não sumir quando a pessoa desce pela análise */
+.voltar-barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 10px 0;
+  background: var(--papel);
+}
+
+.voltar-barra-fundo {
+  position: static;
+  padding-top: 0;
+}
+
+.voltar:hover {
+  background: var(--realce);
+}
+
+.rodape {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.rodape p {
+  max-width: 70ch;
+  margin: 0 0 8px;
+}
+
+.link-botao:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Silhueta dos jogos enquanto carregam */
+.esqueleto {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.esqueleto-linha {
+  height: 72px;
+  background: var(--realce);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+@keyframes esqueleto-pulso {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto-linha {
+    animation: none;
+  }
+}

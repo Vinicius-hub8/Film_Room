@@ -1,20 +1,25 @@
+import numpy as np
 import pandas as pd
 import nflreadpy as nfl
 from film_room.data import DATA_DIR
+from film_room.filtros import sem_garbage_time
 from film_room.lesoes import features_lesoes
 
 
-def stats_por_time_jogo(ano: int, forcar: bool = False) -> pd.DataFrame:
+def stats_por_time_jogo(ano: int, forcar: bool = False, limpar: bool = False) -> pd.DataFrame:
     """Uma linha por time e jogo (temporada regular) com EPA de ataque e defesa.
 
     Use forcar=True na temporada em andamento para baixar de novo e pegar as semanas novas.
+    limpar=True tira o garbage time e as jogadas de ajoelhada e spike (veja filtros.py).
     """
-    cache = DATA_DIR / f"stats_time_jogo_{ano}.parquet"
+    cache = DATA_DIR / f"stats_time_jogo_{ano}{'_limpo' if limpar else ''}.parquet"
     if cache.exists() and not forcar:
         return pd.read_parquet(cache)
 
     pbp = nfl.load_pbp([ano]).to_pandas()
     pbp = pbp[pbp["season_type"] == "REG"]
+    if limpar:
+        pbp = sem_garbage_time(pbp)
     pbp = pbp[(pbp["pass"] == 1) | (pbp["rush"] == 1)].dropna(subset=["epa"])
 
     passe = pbp[pbp["pass"] == 1]
@@ -50,7 +55,6 @@ def mistura_com_anterior(atual, n, anterior, k=K_PRIOR):
     Com n jogos disputados: (n * atual + k * anterior) / (n + k). Sem jogos, vale a temporada
     anterior; com muitos jogos, vale quase só a atual. Sem temporada anterior, fica só a atual.
     """
-    import numpy as np
     atual = np.asarray(atual, dtype=float)
     anterior = np.asarray(anterior, dtype=float)
     n = np.asarray(n, dtype=float)
@@ -76,11 +80,45 @@ def medias_acumuladas(stats: pd.DataFrame, k_prior: float = K_PRIOR) -> pd.DataF
     return s[["game_id", "time", "jogos_anteriores"] + METRICAS]
 
 
-def tabela_jogos(anos) -> pd.DataFrame:
-    """Uma linha por jogo: médias pré-jogo de casa e fora + resultado (margem e vitória)."""
+def ajustar_pelo_adversario(stats: pd.DataFrame, calendario: pd.DataFrame) -> pd.DataFrame:
+    """Desconta, do EPA de cada time em cada jogo, o quanto o adversário costuma ceder ou render.
+
+    Um ataque que faz +0,20 contra uma defesa que cede +0,10 acima da média da liga fez, na verdade, +0,10.
+    Só usa o que o adversário tinha mostrado ANTES do jogo (as mesmas médias pré-jogo do modelo) e a média da
+    liga naquela mesma semana, então não vaza informação do futuro. Sem histórico do adversário, não ajusta.
+
+    `calendario` precisa de game_id, home_team e away_team.
+    """
+    s = stats.copy()
+    casa = s["game_id"].map(calendario.set_index("game_id")["home_team"])
+    fora = s["game_id"].map(calendario.set_index("game_id")["away_team"])
+    s["adversario"] = np.where(s["time"] == casa, fora, casa)
+
+    pre = medias_acumuladas(s).merge(s[["game_id", "time", "temporada", "semana"]], on=["game_id", "time"])
+    liga = pre.groupby(["temporada", "semana"])[METRICAS].transform("mean")
+    pre[METRICAS] = pre[METRICAS] - liga  # quanto cada time foge da média da liga ANTES de jogar
+    contra = pre[["game_id", "time"] + METRICAS].rename(columns={"time": "adversario"})
+    s = s.merge(contra, on=["game_id", "adversario"], how="left", suffixes=("", "_adv"))
+
+    # ataque de passe/corrida contra a defesa do adversário; defesa contra o ataque dele
+    cruzado = {"ataque_passe": "defesa_passe", "ataque_corrida": "defesa_corrida",
+               "defesa_passe": "ataque_passe", "defesa_corrida": "ataque_corrida"}
+    for metrica, do_adversario in cruzado.items():
+        s[metrica] = s[metrica] - s[do_adversario + "_adv"].fillna(0.0)
+    return s.drop(columns=["adversario"] + [m + "_adv" for m in METRICAS])
+
+
+def tabela_jogos(anos, limpar: bool = False, ajustar: bool = False) -> pd.DataFrame:
+    """Uma linha por jogo: médias pré-jogo de casa e fora + resultado (margem e vitória).
+
+    ajustar=True desconta a qualidade dos adversários do EPA de cada jogo (ajustar_pelo_adversario).
+    """
     anos = list(anos)
     # O ano anterior ao primeiro só serve de ponto de partida; os jogos dele não entram na tabela.
-    stats = pd.concat([stats_por_time_jogo(a) for a in [min(anos) - 1] + anos], ignore_index=True)
+    stats = pd.concat([stats_por_time_jogo(a, limpar=limpar) for a in [min(anos) - 1] + anos], ignore_index=True)
+    if ajustar:
+        calendario = nfl.load_schedules([min(anos) - 1] + anos).to_pandas()[["game_id", "home_team", "away_team"]]
+        stats = ajustar_pelo_adversario(stats, calendario)
     feats = medias_acumuladas(stats)
 
     jogos = nfl.load_schedules(list(anos)).to_pandas()

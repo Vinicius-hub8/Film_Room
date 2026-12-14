@@ -176,7 +176,8 @@ function OQueOModeloVe({ numeros, segunda, casa, fora }) {
       <h2>Os confrontos de ataque contra defesa</h2>
       <p className="analise-intro">
         Esta é uma segunda leitura, feita com o EPA por jogada de cada ataque e de cada defesa, que mede quantos pontos,
-        em média, uma jogada acrescenta ao placar esperado.
+        em média, uma jogada acrescenta ao placar esperado. Ela serve para entender o jogo; na aba Desempenho do modelo
+        está o teste de quanto ela acrescenta à previsão.
         {segunda !== null && segunda !== undefined
           ? ` Um modelo só de confrontos e lesões, sem a linha de aposta, via ${segunda >= 0.5 ? nomeDoTime(casa) : nomeDoTime(fora)} com ${Math.round(Math.max(segunda, 1 - segunda) * 100)}%.`
           : ''} Ataque bom tem número alto. Defesa boa tem número
@@ -256,6 +257,7 @@ function Grupo({ titulo, itens, tipo }) {
                 </span>
                 <span className="perfil-dado num">
                   EPA {fmt(i.epa)} contra {fmt(i.liga)} da liga
+                  {typeof i.confianca === 'number' ? `, confiança ${Math.round(i.confianca * 100)}%` : ''}
                 </span>
               </span>
             </li>
@@ -284,8 +286,8 @@ export default function Analise({ previsao, numeros, segunda, perfis, casa, fora
         <ComoChegou previsao={previsao} casa={casa} fora={fora} passado={passado} />
       ) : (
         <p className="aviso-erro">
-          Os arquivos de dados são de uma versão antiga e não trazem a explicação da porcentagem. Rode o atualizar.py de
-          novo e atualize a página.
+          Os dados desta página estão incompletos e não trazem a explicação da porcentagem. Atualize a página em alguns
+          minutos.
         </p>
       )}
       <OQueOModeloVe numeros={numeros} segunda={segunda} casa={casa} fora={fora} />
@@ -294,6 +296,9 @@ export default function Analise({ previsao, numeros, segunda, perfis, casa, fora
         <h2>Forças e fraquezas</h2>
         <p className="analise-intro">
           A posição é o ranking do time entre os 32 em cada situação, usando o EPA por jogada. O 1º é o melhor da liga.
+          O EPA já desconta a qualidade dos adversários e é puxado para a média nos times com poucas jogadas, porque
+          numa situação específica uma temporada tem pouca amostra. Só aparece como força ou fraqueza o que tem pelo
+          menos 75% de confiança de não ser sorte da amostra; veja na aba Desempenho do modelo o quanto isso se repete.
         </p>
         {perfis ? (
           <div className="perfis">
@@ -302,7 +307,7 @@ export default function Analise({ previsao, numeros, segunda, perfis, casa, fora
           </div>
         ) : (
           <p className="aviso-erro">
-            Não encontrei o arquivo perfis.json. Gere com gerar_perfis no notebook e atualize a página.
+            Não consegui carregar as forças e fraquezas agora. Atualize a página ou tente de novo em alguns minutos.
           </p>
         )}
       </section>

@@ -2,8 +2,15 @@ name: Atualizar dados e publicar o site
 
 on:
   schedule:
-    - cron: '0 9 * * *'   # todo dia às 09:00 UTC, que é 06:00 em Brasília
-  workflow_dispatch:       # permite rodar na mão pela aba Actions
+    - cron: '0 9 * * *'      # completa: todo dia às 06:00 em Brasília (refaz tudo)
+    - cron: '15 */3 * * *'   # rápida: a cada 3 horas, só os jogos e placares (só age de setembro a fevereiro)
+  workflow_dispatch:         # permite rodar na mão pela aba Actions
+    inputs:
+      modo:
+        description: 'completo refaz tudo; rapido atualiza só os jogos e placares'
+        type: choice
+        options: [completo, rapido]
+        default: completo
   push:
     branches: [main]
     paths:
@@ -22,43 +29,105 @@ concurrency:
 
 jobs:
   dados:
-    # Nos pushes de código só republica o site; os dados são refeitos todo dia ou na mão.
+    # Nos pushes de código só republica o site; os dados são refeitos no agendamento ou na mão.
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write   # para o bot salvar os dados novos no repositório
+    outputs:
+      modo: ${{ steps.modo.outputs.modo }}
+      mudou: ${{ steps.salvar.outputs.mudou }}
     steps:
+      - name: Definir o modo
+        id: modo
+        env:
+          AGENDA: ${{ github.event.schedule }}
+          MODO_MANUAL: ${{ inputs.modo }}
+        run: |
+          modo=completo
+          if [ "$AGENDA" = "15 */3 * * *" ] || [ "$MODO_MANUAL" = "rapido" ]; then modo=rapido; fi
+          rodar=true
+          if [ "$modo" = "rapido" ]; then
+            # mesmo critério de film_room.calendario.em_temporada: de 1º de setembro a 20 de fevereiro
+            mes=$((10#$(date -u +%m))); dia=$((10#$(date -u +%d)))
+            if [ "$mes" -ge 3 ] && [ "$mes" -le 8 ]; then rodar=false; fi
+            if [ "$mes" -eq 2 ] && [ "$dia" -gt 20 ]; then rodar=false; fi
+          fi
+          echo "modo=$modo" >> "$GITHUB_OUTPUT"
+          echo "rodar=$rodar" >> "$GITHUB_OUTPUT"
+          echo "Modo: $modo (rodar: $rodar)"
+
       - uses: actions/checkout@v4
+        if: steps.modo.outputs.rodar == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.modo.outputs.rodar == 'true'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
 
       - name: Instalar dependências
+        if: steps.modo.outputs.rodar == 'true'
         run: pip install -r requirements.txt
 
+      # Se uma etapa falhar, as outras continuam valendo: o que deu certo é salvo e publicado
+      # e o job termina vermelho no fim, para você ver que algo precisa de atenção.
       - name: Atualizar os arquivos de dados
-        run: python scripts/atualizar.py
+        id: atualizar
+        if: steps.modo.outputs.rodar == 'true'
+        continue-on-error: true
+        env:
+          MODO: ${{ steps.modo.outputs.modo }}
+        run: |
+          if [ "$MODO" = "rapido" ]; then
+            python scripts/atualizar.py --rapido
+          else
+            python scripts/atualizar.py
+          fi
 
       - name: Salvar no repositório
+        id: salvar
+        if: steps.modo.outputs.rodar == 'true'
+        env:
+          MODO: ${{ steps.modo.outputs.modo }}
         run: |
           git config user.name "film-room-bot"
           git config user.email "film-room-bot@users.noreply.github.com"
+          # Numa atualização rápida em que só a data mudou, não vale um commit nem uma publicação nova
+          if [ "$MODO" = "rapido" ]; then
+            outros=$(git status --porcelain web/public | grep -v 'ultima-atualizacao.json' || true)
+            if [ -z "$outros" ]; then
+              if git ls-files --error-unmatch web/public/ultima-atualizacao.json > /dev/null 2>&1; then
+                git checkout -- web/public/ultima-atualizacao.json
+              else
+                rm -f web/public/ultima-atualizacao.json
+              fi
+            fi
+          fi
           git add web/public
           if git diff --cached --quiet; then
             echo "Nenhuma mudança nos dados."
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "dados: atualização automática de $(date -u +%F)"
+            git commit -m "dados: atualização automática de $(date -u +%F) ($MODO)"
             git pull --rebase origin main
-            git push
+            git push origin HEAD:main
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Avisar se alguma etapa falhou
+        if: steps.atualizar.outcome == 'failure'
+        run: |
+          echo "::error::Alguma etapa da atualização falhou (veja os logs acima). O que deu certo foi salvo e publicado."
+          exit 1
 
   site:
     needs: dados
-    if: ${{ always() && (needs.dados.result == 'success' || needs.dados.result == 'skipped') }}
+    # Publica quando é push, atualização completa ou atualização rápida que trouxe dado novo,
+    # mesmo que alguma etapa dos dados tenha falhado (o que deu certo já foi salvo).
+    if: ${{ always() && needs.dados.result != 'cancelled' && (needs.dados.outputs.modo != 'rapido' || needs.dados.outputs.mudou == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

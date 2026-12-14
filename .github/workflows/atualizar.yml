@@ -58,7 +58,7 @@ jobs:
           echo "rodar=$rodar" >> "$GITHUB_OUTPUT"
           echo "Modo: $modo (rodar: $rodar)"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.modo.outputs.rodar == 'true'
 
       - uses: actions/setup-python@v5
@@ -137,7 +137,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 

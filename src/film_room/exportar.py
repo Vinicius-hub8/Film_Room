@@ -7,9 +7,7 @@ import pandas as pd
 
 from film_room import fatorcasa as fc
 from film_room.data import carregar_temporada
-from film_room.jogos import METRICAS, mistura_com_anterior, stats_por_time_jogo, tabela_jogos
-from film_room.modelo import FEATURES, adicionar_confrontos, contribuicoes, pontos_percentuais, treinar
-from film_room.lesoes import boletim, features_de_boletim, semanas_com_boletim
+from film_room.jogos import METRICAS, mistura_com_anterior, stats_por_time_jogo
 from film_room.perfil import perfil, ranking_da_liga
 
 

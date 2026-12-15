@@ -1,3 +1,5 @@
+# Para desenvolver: testes, lint e limpeza de notebooks.
 -r requirements.txt
-pytest
-nbstripout
+pytest>=8,<10
+ruff>=0.8,<1
+nbstripout>=0.7

@@ -1,3 +1,16 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# Estilo, não erro: linhas longas (as docstrings explicam o porquê), lambdas curtas, "l" como contador,
+# vários comandos por linha e "== True" em coluna do pandas (que tem NaN, então não é igual a truthiness).
+ignore = ["E501", "E702", "E712", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]  # o sys.path precisa ser ajustado antes dos imports

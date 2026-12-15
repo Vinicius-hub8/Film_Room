@@ -1,0 +1,3 @@
+# Para rodar os notebooks em notebooks/ (não é usado pela atualização automática).
+-r requirements.txt
+jupyterlab>=4,<5

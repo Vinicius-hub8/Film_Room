@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import pytest
 
 from film_room import modelo
 from film_room.modelo import (

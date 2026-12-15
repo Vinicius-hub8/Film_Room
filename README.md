@@ -4,6 +4,8 @@ Relatório de scouting automático para jogos da NFL: mostra a chance de vitóri
 da previsão, o que decidiu os jogos já disputados e onde cada ataque encontra espaço (mapas de calor de passes,
 rotas e receptores).
 
+**Site no ar: https://vinicius-hub8.github.io/Film_Room/**
+
 O site é feito em React e é atualizado todo dia sozinho pelo GitHub Actions.
 
 ## O que o app tem
@@ -102,7 +104,8 @@ Git.
 ```
 src/film_room/   lógica em Python: dados, modelos, perfis, rotas, avaliação e geração dos JSON
 scripts/         atualizar.py: gera todos os arquivos que o site lê (web/public)
-tests/           testes do modelo, da avaliação, do perfil, do EPA ajustado, do calendário e do horário (pytest)
+tests/           testes do Fator Casa (Elo, features e backtest sem vazamento), do modelo, da avaliação, do perfil,
+                 do EPA ajustado, do calendário e do horário (pytest)
 notebooks/       exploração com conclusões (01 a 03), geração manual de dados (04) e avaliação dos modelos (05)
 web/             site em React + Vite
 .github/         atualização dos dados (diária e rápida), deploy no GitHub Pages, testes e Dependabot
@@ -116,9 +119,19 @@ Dados e modelos (Python 3.12):
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 python scripts/atualizar.py            # gera os JSON em web/public (leva alguns minutos)
+ruff check .                            # lint
 pytest                                  # testes
+```
+
+Notebooks (opcional, não é usado pela atualização automática):
+
+```bash
+pip install -r requirements-notebooks.txt
 jupyter lab                             # notebooks em notebooks/
 ```
+
+Os `requirements*.txt` usam faixas de versão (por exemplo `pandas>=2.2,<4`): aceitam atualizações compatíveis e
+barram saltos de versão maior, que poderiam quebrar a atualização diária sem aviso.
 
 Site:
 
@@ -156,7 +169,7 @@ Como ela foi pensada para não parar sozinha:
 - Também roda na mão (aba Actions, escolhendo o modo) e republica o site quando há mudança em `web/`, `src/` ou
   `scripts/`.
 
-O `testes.yml` roda `pytest`, o lint, os testes e o build do site em cada pull request e push. O
+O `testes.yml` roda `ruff` e `pytest` (Python) e o lint, os testes e o build do site em cada pull request e push. O
 `dependabot.yml` abre pull requests mensais de atualização das dependências.
 
 Se a atualização parar, confira nesta ordem:
@@ -183,3 +196,7 @@ Antes de commitar um notebook, limpe os resultados com `nbstripout notebooks/*.i
 - O charting da FTN só existe desde 2022, então as forças e fraquezas ligadas a play action, motion e blitz têm menos
   histórico para validar.
 - Play action e motion rendem mais EPA nos notebooks, mas isso é associação: os times os usam em situações escolhidas.
+
+## Licença
+
+MIT. Veja o arquivo `LICENSE`.

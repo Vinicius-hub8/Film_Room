@@ -37,7 +37,6 @@ def gerar_historico(ano_atual: int, pasta: str, forcar: bool = False) -> dict:
     jogos = fc.carregar_jogos(ano_atual)
     S = fc.construir(jogos)
     k = fc.calibrar_k(S)
-    t = S["tabela"].set_index("game_id")
 
     linhas = []  # uma linha por jogo previsto, de todas as temporadas, para o resumo
     for ano in range(PRIMEIRA_TEMPORADA, ano_atual + 1):

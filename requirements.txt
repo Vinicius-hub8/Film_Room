@@ -1,8 +1,9 @@
-nflreadpy
-pandas
-numpy
-scipy
-pyarrow
-scikit-learn
-matplotlib
-jupyterlab
+# Dependências de execução: o que o scripts/atualizar.py (e o GitHub Actions) precisa.
+# Faixas de versão: aceitam atualizações compatíveis, mas barram saltos de versão maior.
+nflreadpy>=0.1.5,<1
+pandas>=2.2,<4
+numpy>=1.26,<3
+scipy>=1.11,<2
+pyarrow>=15
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4

@@ -154,7 +154,6 @@ def avaliar_modelos_da_linha(jogos: pd.DataFrame, S: dict, ano_final: int) -> di
 
 def avaliar_modelos_epa(S: dict, ano_final: int) -> dict:
     """O EPA dos confrontos e as lesões acrescentam algo à linha? Mesmos jogos e mesmo treino para todos."""
-    from film_room import fatorcasa as fc
     from film_room.jogos import tabela_jogos
     from film_room.modelo import FEATURES, FEATURES_BASE, FEATURES_LESOES, adicionar_confrontos
 

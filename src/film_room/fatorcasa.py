@@ -4,6 +4,8 @@ Regressão logística sobre cinco números por jogo:
   linha de aposta (spread), diferença de Elo, de pontos feitos e sofridos nos últimos 5 jogos e de descanso.
 Sem a linha de aposta, usa a versão com os outros quatro. Cada número só usa jogos anteriores.
 """
+from statistics import NormalDist
+
 import numpy as np
 import pandas as pd
 import nflreadpy as nfl
@@ -139,8 +141,6 @@ def backtest(tabela: pd.DataFrame) -> pd.DataFrame:
 # ----------------------------------------------------------------------------
 # Previsão de uma temporada, com a explicação em pontos percentuais
 # ----------------------------------------------------------------------------
-from statistics import NormalDist
-
 _inv = NormalDist().inv_cdf
 
 

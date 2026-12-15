@@ -112,8 +112,21 @@ jobs:
             echo "mudou=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "dados: atualização automática de $(date -u +%F) ($MODO)"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # Se outra atualização salvou enquanto esta rodava, os mesmos JSON mudaram nos dois lados.
+            # Num rebase, "-X theirs" mantém o commit do bot (dado recém-gerado) quando há conflito.
+            ok=false
+            for tentativa in 1 2 3; do
+              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+                ok=true
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            if [ "$ok" != "true" ]; then
+              echo "::error::Não foi possível salvar os dados depois de 3 tentativas."
+              exit 1
+            fi
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           fi
 

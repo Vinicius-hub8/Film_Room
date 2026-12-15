@@ -4,13 +4,13 @@
     {
       "faixa": "atrás da linha",
       "lado": "left",
-      "alvos": 30,
-      "epa": -0.169,
-      "completos": 0.933,
+      "alvos": 35,
+      "epa": -0.121,
+      "completos": 0.943,
       "top_receptores": [
         {
           "nome": "A.Jeanty",
-          "alvos": 13
+          "alvos": 15
         },
         {
           "nome": "M.Mayer",
@@ -27,29 +27,29 @@
         "completos": 0.889
       },
       "sem_motion": {
-        "alvos": 12,
-        "epa": -0.465,
+        "alvos": 17,
+        "epa": -0.277,
         "completos": 1.0
       }
     },
     {
       "faixa": "atrás da linha",
       "lado": "middle",
-      "alvos": 13,
-      "epa": -0.095,
-      "completos": 0.385,
+      "alvos": 16,
+      "epa": -0.148,
+      "completos": 0.375,
       "top_receptores": [
         {
           "nome": "A.Jeanty",
           "alvos": 5
         },
         {
-          "nome": "J.Bech",
+          "nome": "B.Bowers",
           "alvos": 2
         },
         {
-          "nome": "B.Bowers",
-          "alvos": 1
+          "nome": "J.Bech",
+          "alvos": 2
         }
       ],
       "com_motion": {
@@ -58,9 +58,9 @@
         "completos": 0.5
       },
       "sem_motion": {
-        "alvos": 5,
-        "epa": -0.42,
-        "completos": 0.2
+        "alvos": 8,
+        "epa": -0.404,
+        "completos": 0.25
       }
     },
     {
@@ -97,20 +97,20 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 68,
-      "epa": -0.002,
-      "completos": 0.647,
+      "alvos": 72,
+      "epa": -0.008,
+      "completos": 0.653,
       "top_receptores": [
         {
           "nome": "A.Jeanty",
-          "alvos": 12
+          "alvos": 13
         },
         {
           "nome": "T.Tucker",
-          "alvos": 10
+          "alvos": 11
         },
         {
-          "nome": "B.Bowers",
+          "nome": "J.Nailor",
           "alvos": 8
         }
       ],
@@ -120,29 +120,29 @@
         "completos": 0.641
       },
       "sem_motion": {
-        "alvos": 29,
-        "epa": -0.023,
-        "completos": 0.655
+        "alvos": 33,
+        "epa": -0.033,
+        "completos": 0.667
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 63,
-      "epa": 0.251,
-      "completos": 0.714,
+      "alvos": 73,
+      "epa": 0.168,
+      "completos": 0.658,
       "top_receptores": [
         {
           "nome": "A.Jeanty",
-          "alvos": 19
+          "alvos": 24
         },
         {
           "nome": "M.Mayer",
-          "alvos": 14
+          "alvos": 15
         },
         {
           "nome": "B.Bowers",
-          "alvos": 9
+          "alvos": 10
         }
       ],
       "com_motion": {
@@ -151,17 +151,17 @@
         "completos": 0.711
       },
       "sem_motion": {
-        "alvos": 25,
-        "epa": 0.434,
-        "completos": 0.72
+        "alvos": 35,
+        "epa": 0.207,
+        "completos": 0.6
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 52,
-      "epa": 0.205,
-      "completos": 0.75,
+      "alvos": 59,
+      "epa": 0.237,
+      "completos": 0.746,
       "top_receptores": [
         {
           "nome": "M.Mayer",
@@ -169,11 +169,11 @@
         },
         {
           "nome": "B.Bowers",
-          "alvos": 11
+          "alvos": 13
         },
         {
           "nome": "T.Tucker",
-          "alvos": 7
+          "alvos": 9
         }
       ],
       "com_motion": {
@@ -182,21 +182,21 @@
         "completos": 0.73
       },
       "sem_motion": {
-        "alvos": 15,
-        "epa": 0.303,
-        "completos": 0.8
+        "alvos": 22,
+        "epa": 0.359,
+        "completos": 0.773
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "left",
-      "alvos": 37,
-      "epa": 0.141,
-      "completos": 0.486,
+      "alvos": 41,
+      "epa": 0.14,
+      "completos": 0.463,
       "top_receptores": [
         {
           "nome": "T.Tucker",
-          "alvos": 9
+          "alvos": 10
         },
         {
           "nome": "B.Bowers",
@@ -213,21 +213,21 @@
         "completos": 0.562
       },
       "sem_motion": {
-        "alvos": 21,
-        "epa": -0.101,
-        "completos": 0.429
+        "alvos": 25,
+        "epa": -0.065,
+        "completos": 0.4
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 34,
-      "epa": 0.185,
-      "completos": 0.5,
+      "alvos": 40,
+      "epa": 0.273,
+      "completos": 0.525,
       "top_receptores": [
         {
           "nome": "B.Bowers",
-          "alvos": 14
+          "alvos": 15
         },
         {
           "nome": "T.Tucker",
@@ -244,21 +244,21 @@
         "completos": 0.391
       },
       "sem_motion": {
-        "alvos": 11,
-        "epa": 0.294,
-        "completos": 0.727
+        "alvos": 17,
+        "epa": 0.463,
+        "completos": 0.706
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "right",
-      "alvos": 35,
-      "epa": 0.517,
-      "completos": 0.571,
+      "alvos": 38,
+      "epa": 0.43,
+      "completos": 0.553,
       "top_receptores": [
         {
           "nome": "T.Tucker",
-          "alvos": 9
+          "alvos": 10
         },
         {
           "nome": "J.Nailor",
@@ -266,7 +266,7 @@
         },
         {
           "nome": "B.Bowers",
-          "alvos": 6
+          "alvos": 7
         }
       ],
       "com_motion": {
@@ -275,9 +275,9 @@
         "completos": 0.667
       },
       "sem_motion": {
-        "alvos": 17,
-        "epa": 0.121,
-        "completos": 0.471
+        "alvos": 20,
+        "epa": 0.015,
+        "completos": 0.45
       }
     },
     {
@@ -341,21 +341,21 @@
     {
       "faixa": "longo (20+)",
       "lado": "right",
-      "alvos": 15,
-      "epa": 0.282,
-      "completos": 0.267,
+      "alvos": 19,
+      "epa": 0.423,
+      "completos": 0.263,
       "top_receptores": [
         {
-          "nome": "J.Nailor",
-          "alvos": 3
-        },
-        {
           "nome": "T.Tucker",
-          "alvos": 3
+          "alvos": 5
         },
         {
-          "nome": "M.Benson",
-          "alvos": 2
+          "nome": "J.Nailor",
+          "alvos": 4
+        },
+        {
+          "nome": "B.Bowers",
+          "alvos": 3
         }
       ],
       "com_motion": {
@@ -364,9 +364,9 @@
         "completos": 0.375
       },
       "sem_motion": {
-        "alvos": 7,
-        "epa": 0.107,
-        "completos": 0.143
+        "alvos": 11,
+        "epa": 0.414,
+        "completos": 0.182
       }
     }
   ]

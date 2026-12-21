@@ -4,20 +4,20 @@
     {
       "faixa": "atrás da linha",
       "lado": "left",
-      "alvos": 29,
-      "epa": -0.226,
-      "completos": 0.655,
+      "alvos": 33,
+      "epa": -0.159,
+      "completos": 0.697,
       "top_receptores": [
         {
           "nome": "B.Tuten",
-          "alvos": 9
+          "alvos": 10
+        },
+        {
+          "nome": "P.Washington",
+          "alvos": 6
         },
         {
           "nome": "T.Hunter",
-          "alvos": 4
-        },
-        {
-          "nome": "J.Cameron",
           "alvos": 4
         }
       ],
@@ -27,9 +27,9 @@
         "completos": 0.667
       },
       "sem_motion": {
-        "alvos": 5,
-        "epa": -0.034,
-        "completos": 0.6
+        "alvos": 9,
+        "epa": 0.126,
+        "completos": 0.778
       }
     },
     {
@@ -66,9 +66,9 @@
     {
       "faixa": "atrás da linha",
       "lado": "right",
-      "alvos": 20,
-      "epa": 0.192,
-      "completos": 0.85,
+      "alvos": 21,
+      "epa": 0.157,
+      "completos": 0.857,
       "top_receptores": [
         {
           "nome": "B.Tuten",
@@ -89,21 +89,21 @@
         "completos": 0.857
       },
       "sem_motion": {
-        "alvos": 6,
-        "epa": 0.203,
-        "completos": 0.833
+        "alvos": 7,
+        "epa": 0.095,
+        "completos": 0.857
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 70,
-      "epa": 0.031,
-      "completos": 0.743,
+      "alvos": 75,
+      "epa": -0.015,
+      "completos": 0.707,
       "top_receptores": [
         {
           "nome": "J.Meyers",
-          "alvos": 20
+          "alvos": 22
         },
         {
           "nome": "P.Washington",
@@ -120,17 +120,17 @@
         "completos": 0.65
       },
       "sem_motion": {
-        "alvos": 30,
-        "epa": 0.097,
-        "completos": 0.867
+        "alvos": 35,
+        "epa": -0.011,
+        "completos": 0.771
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 38,
-      "epa": 0.148,
-      "completos": 0.605,
+      "alvos": 40,
+      "epa": 0.165,
+      "completos": 0.6,
       "top_receptores": [
         {
           "nome": "J.Cameron",
@@ -141,7 +141,7 @@
           "alvos": 7
         },
         {
-          "nome": "J.Meyers",
+          "nome": "B.Strange",
           "alvos": 6
         }
       ],
@@ -151,17 +151,17 @@
         "completos": 0.64
       },
       "sem_motion": {
-        "alvos": 13,
-        "epa": -0.013,
-        "completos": 0.538
+        "alvos": 15,
+        "epa": 0.055,
+        "completos": 0.533
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 70,
-      "epa": 0.211,
-      "completos": 0.7,
+      "alvos": 74,
+      "epa": 0.197,
+      "completos": 0.703,
       "top_receptores": [
         {
           "nome": "B.Strange",
@@ -169,11 +169,11 @@
         },
         {
           "nome": "J.Cameron",
-          "alvos": 11
+          "alvos": 13
         },
         {
-          "nome": "J.Meyers",
-          "alvos": 9
+          "nome": "P.Washington",
+          "alvos": 10
         }
       ],
       "com_motion": {
@@ -182,17 +182,17 @@
         "completos": 0.744
       },
       "sem_motion": {
-        "alvos": 27,
+        "alvos": 31,
         "epa": -0.06,
-        "completos": 0.63
+        "completos": 0.645
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "left",
-      "alvos": 51,
-      "epa": 0.216,
-      "completos": 0.549,
+      "alvos": 54,
+      "epa": 0.16,
+      "completos": 0.519,
       "top_receptores": [
         {
           "nome": "P.Washington",
@@ -200,11 +200,11 @@
         },
         {
           "nome": "J.Meyers",
-          "alvos": 13
+          "alvos": 15
         },
         {
           "nome": "Bri.Thomas",
-          "alvos": 8
+          "alvos": 9
         }
       ],
       "com_motion": {
@@ -213,17 +213,17 @@
         "completos": 0.571
       },
       "sem_motion": {
-        "alvos": 30,
-        "epa": 0.186,
-        "completos": 0.533
+        "alvos": 33,
+        "epa": 0.097,
+        "completos": 0.485
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 40,
-      "epa": 0.819,
-      "completos": 0.775,
+      "alvos": 42,
+      "epa": 0.785,
+      "completos": 0.762,
       "top_receptores": [
         {
           "nome": "J.Meyers",
@@ -231,11 +231,11 @@
         },
         {
           "nome": "B.Strange",
-          "alvos": 8
+          "alvos": 9
         },
         {
           "nome": "P.Washington",
-          "alvos": 5
+          "alvos": 6
         }
       ],
       "com_motion": {
@@ -244,9 +244,9 @@
         "completos": 0.828
       },
       "sem_motion": {
-        "alvos": 11,
-        "epa": 0.19,
-        "completos": 0.636
+        "alvos": 13,
+        "epa": 0.177,
+        "completos": 0.615
       }
     },
     {
@@ -345,13 +345,13 @@
     {
       "faixa": "longo (20+)",
       "lado": "right",
-      "alvos": 16,
-      "epa": 0.854,
-      "completos": 0.438,
+      "alvos": 18,
+      "epa": 0.513,
+      "completos": 0.389,
       "top_receptores": [
         {
           "nome": "P.Washington",
-          "alvos": 5
+          "alvos": 6
         },
         {
           "nome": "J.Cameron",
@@ -368,9 +368,9 @@
         "completos": 0.714
       },
       "sem_motion": {
-        "alvos": 9,
-        "epa": -0.009,
-        "completos": 0.222
+        "alvos": 11,
+        "epa": -0.411,
+        "completos": 0.182
       }
     }
   ]

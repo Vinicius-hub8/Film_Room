@@ -35,9 +35,9 @@
     {
       "faixa": "atrás da linha",
       "lado": "middle",
-      "alvos": 7,
-      "epa": -0.741,
-      "completos": 0.286,
+      "alvos": 8,
+      "epa": -0.764,
+      "completos": 0.25,
       "top_receptores": [
         {
           "nome": "Mi.Wilson",
@@ -58,9 +58,9 @@
         "completos": 0.5
       },
       "sem_motion": {
-        "alvos": 5,
-        "epa": -0.712,
-        "completos": 0.2
+        "alvos": 6,
+        "epa": -0.748,
+        "completos": 0.167
       }
     },
     {
@@ -97,13 +97,13 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 91,
-      "epa": 0.019,
-      "completos": 0.681,
+      "alvos": 104,
+      "epa": 0.028,
+      "completos": 0.683,
       "top_receptores": [
         {
           "nome": "T.McBride",
-          "alvos": 23
+          "alvos": 25
         },
         {
           "nome": "K.Bourne",
@@ -120,17 +120,17 @@
         "completos": 0.725
       },
       "sem_motion": {
-        "alvos": 40,
-        "epa": -0.252,
-        "completos": 0.625
+        "alvos": 53,
+        "epa": -0.168,
+        "completos": 0.642
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 57,
-      "epa": -0.023,
-      "completos": 0.754,
+      "alvos": 59,
+      "epa": -0.039,
+      "completos": 0.729,
       "top_receptores": [
         {
           "nome": "T.McBride",
@@ -151,21 +151,21 @@
         "completos": 0.724
       },
       "sem_motion": {
-        "alvos": 28,
-        "epa": 0.074,
-        "completos": 0.786
+        "alvos": 30,
+        "epa": 0.037,
+        "completos": 0.733
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 100,
-      "epa": 0.014,
-      "completos": 0.76,
+      "alvos": 109,
+      "epa": -0.011,
+      "completos": 0.752,
       "top_receptores": [
         {
           "nome": "T.McBride",
-          "alvos": 43
+          "alvos": 46
         },
         {
           "nome": "Mi.Wilson",
@@ -173,7 +173,7 @@
         },
         {
           "nome": "H.Wallace",
-          "alvos": 7
+          "alvos": 10
         }
       ],
       "com_motion": {
@@ -182,17 +182,17 @@
         "completos": 0.707
       },
       "sem_motion": {
-        "alvos": 42,
-        "epa": 0.248,
-        "completos": 0.833
+        "alvos": 51,
+        "epa": 0.153,
+        "completos": 0.804
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "left",
-      "alvos": 20,
-      "epa": 0.066,
-      "completos": 0.45,
+      "alvos": 22,
+      "epa": -0.064,
+      "completos": 0.409,
       "top_receptores": [
         {
           "nome": "K.Bourne",
@@ -213,21 +213,21 @@
         "completos": 0.273
       },
       "sem_motion": {
-        "alvos": 9,
-        "epa": 0.531,
-        "completos": 0.667
+        "alvos": 11,
+        "epa": 0.188,
+        "completos": 0.545
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 22,
-      "epa": 0.66,
-      "completos": 0.727,
+      "alvos": 27,
+      "epa": 0.564,
+      "completos": 0.704,
       "top_receptores": [
         {
           "nome": "T.McBride",
-          "alvos": 8
+          "alvos": 11
         },
         {
           "nome": "Mi.Wilson",
@@ -244,17 +244,17 @@
         "completos": 0.769
       },
       "sem_motion": {
-        "alvos": 9,
-        "epa": 0.323,
-        "completos": 0.667
+        "alvos": 14,
+        "epa": 0.259,
+        "completos": 0.643
       }
     },
     {
       "faixa": "médio (10-19)",
       "lado": "right",
-      "alvos": 40,
-      "epa": 0.312,
-      "completos": 0.55,
+      "alvos": 41,
+      "epa": 0.275,
+      "completos": 0.537,
       "top_receptores": [
         {
           "nome": "Mi.Wilson",
@@ -275,28 +275,28 @@
         "completos": 0.412
       },
       "sem_motion": {
-        "alvos": 23,
-        "epa": 0.448,
-        "completos": 0.652
+        "alvos": 24,
+        "epa": 0.378,
+        "completos": 0.625
       }
     },
     {
       "faixa": "longo (20+)",
       "lado": "left",
-      "alvos": 20,
-      "epa": 0.003,
-      "completos": 0.35,
+      "alvos": 22,
+      "epa": -0.068,
+      "completos": 0.318,
       "top_receptores": [
         {
           "nome": "Mi.Wilson",
           "alvos": 6
         },
         {
-          "nome": "M.Harrison",
-          "alvos": 3
+          "nome": "R.Virgil",
+          "alvos": 4
         },
         {
-          "nome": "R.Virgil",
+          "nome": "M.Harrison",
           "alvos": 3
         }
       ],
@@ -306,28 +306,28 @@
         "completos": 0.25
       },
       "sem_motion": {
-        "alvos": 8,
-        "epa": 0.47,
-        "completos": 0.5
+        "alvos": 10,
+        "epa": 0.221,
+        "completos": 0.4
       }
     },
     {
       "faixa": "longo (20+)",
       "lado": "middle",
-      "alvos": 5,
-      "epa": -0.094,
-      "completos": 0.2,
+      "alvos": 6,
+      "epa": -0.254,
+      "completos": 0.167,
       "top_receptores": [
         {
           "nome": "Mi.Wilson",
           "alvos": 2
         },
         {
-          "nome": "J.Brooks",
-          "alvos": 1
+          "nome": "S.Fehoko",
+          "alvos": 2
         },
         {
-          "nome": "R.Virgil",
+          "nome": "J.Brooks",
           "alvos": 1
         }
       ],
@@ -337,17 +337,17 @@
         "completos": 0.0
       },
       "sem_motion": {
-        "alvos": 4,
-        "epa": -0.001,
-        "completos": 0.25
+        "alvos": 5,
+        "epa": -0.211,
+        "completos": 0.2
       }
     },
     {
       "faixa": "longo (20+)",
       "lado": "right",
-      "alvos": 28,
-      "epa": -0.025,
-      "completos": 0.25,
+      "alvos": 32,
+      "epa": 0.248,
+      "completos": 0.312,
       "top_receptores": [
         {
           "nome": "Mi.Wilson",
@@ -355,11 +355,11 @@
         },
         {
           "nome": "T.McBride",
-          "alvos": 6
+          "alvos": 7
         },
         {
-          "nome": "J.Brooks",
-          "alvos": 3
+          "nome": "R.Virgil",
+          "alvos": 4
         }
       ],
       "com_motion": {
@@ -368,9 +368,9 @@
         "completos": 0.4
       },
       "sem_motion": {
-        "alvos": 18,
-        "epa": -0.187,
-        "completos": 0.167
+        "alvos": 22,
+        "epa": 0.24,
+        "completos": 0.273
       }
     }
   ]

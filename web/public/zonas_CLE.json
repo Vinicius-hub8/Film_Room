@@ -22,14 +22,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 34,
-        "epa": 0.122,
-        "completos": 0.794
+        "alvos": 36,
+        "epa": 0.157,
+        "completos": 0.806
       },
       "sem_motion": {
-        "alvos": 20,
-        "epa": 0.016,
-        "completos": 0.95
+        "alvos": 18,
+        "epa": -0.064,
+        "completos": 0.944
       }
     },
     {
@@ -53,14 +53,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 6,
-        "epa": -0.41,
-        "completos": 0.5
+        "alvos": 7,
+        "epa": -0.326,
+        "completos": 0.571
       },
       "sem_motion": {
-        "alvos": 5,
-        "epa": -0.215,
-        "completos": 0.4
+        "alvos": 4,
+        "epa": -0.313,
+        "completos": 0.25
       }
     },
     {
@@ -84,14 +84,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 25,
-        "epa": -0.125,
-        "completos": 0.76
+        "alvos": 27,
+        "epa": -0.183,
+        "completos": 0.741
       },
       "sem_motion": {
-        "alvos": 13,
-        "epa": -0.502,
-        "completos": 0.538
+        "alvos": 11,
+        "epa": -0.426,
+        "completos": 0.545
       }
     },
     {
@@ -115,14 +115,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 56,
-        "epa": -0.076,
-        "completos": 0.75
+        "alvos": 58,
+        "epa": -0.025,
+        "completos": 0.759
       },
       "sem_motion": {
-        "alvos": 43,
-        "epa": -0.077,
-        "completos": 0.674
+        "alvos": 41,
+        "epa": -0.15,
+        "completos": 0.659
       }
     },
     {
@@ -146,14 +146,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 24,
-        "epa": 0.194,
-        "completos": 0.75
+        "alvos": 25,
+        "epa": 0.18,
+        "completos": 0.76
       },
       "sem_motion": {
-        "alvos": 23,
-        "epa": -0.109,
-        "completos": 0.696
+        "alvos": 22,
+        "epa": -0.107,
+        "completos": 0.682
       }
     },
     {
@@ -177,14 +177,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 37,
-        "epa": 0.387,
-        "completos": 0.811
+        "alvos": 40,
+        "epa": 0.374,
+        "completos": 0.8
       },
       "sem_motion": {
-        "alvos": 33,
-        "epa": 0.341,
-        "completos": 0.727
+        "alvos": 30,
+        "epa": 0.354,
+        "completos": 0.733
       }
     },
     {
@@ -208,14 +208,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 15,
-        "epa": 0.396,
-        "completos": 0.533
+        "alvos": 16,
+        "epa": 0.422,
+        "completos": 0.562
       },
       "sem_motion": {
-        "alvos": 12,
-        "epa": -0.015,
-        "completos": 0.333
+        "alvos": 11,
+        "epa": -0.089,
+        "completos": 0.273
       }
     },
     {
@@ -239,14 +239,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 13,
-        "epa": 0.885,
-        "completos": 0.692
+        "alvos": 14,
+        "epa": 0.64,
+        "completos": 0.643
       },
       "sem_motion": {
-        "alvos": 8,
-        "epa": 0.417,
-        "completos": 0.5
+        "alvos": 7,
+        "epa": 0.841,
+        "completos": 0.571
       }
     },
     {
@@ -301,14 +301,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 5,
-        "epa": -0.561,
-        "completos": 0.0
+        "alvos": 7,
+        "epa": -0.777,
+        "completos": 0.143
       },
       "sem_motion": {
-        "alvos": 15,
-        "epa": 0.334,
-        "completos": 0.4
+        "alvos": 13,
+        "epa": 0.587,
+        "completos": 0.385
       }
     },
     {
@@ -363,14 +363,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 7,
-        "epa": 1.326,
-        "completos": 0.714
+        "alvos": 8,
+        "epa": 1.282,
+        "completos": 0.75
       },
       "sem_motion": {
-        "alvos": 11,
-        "epa": 1.364,
-        "completos": 0.636
+        "alvos": 10,
+        "epa": 1.402,
+        "completos": 0.6
       }
     }
   ]

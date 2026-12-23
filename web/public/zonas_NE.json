@@ -22,14 +22,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 28,
-        "epa": -0.489,
-        "completos": 0.571
+        "alvos": 29,
+        "epa": -0.459,
+        "completos": 0.586
       },
       "sem_motion": {
-        "alvos": 16,
-        "epa": -0.115,
-        "completos": 0.812
+        "alvos": 15,
+        "epa": -0.148,
+        "completos": 0.8
       }
     },
     {
@@ -115,14 +115,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 35,
-        "epa": 0.2,
-        "completos": 0.771
+        "alvos": 36,
+        "epa": 0.18,
+        "completos": 0.75
       },
       "sem_motion": {
-        "alvos": 35,
-        "epa": -0.066,
-        "completos": 0.686
+        "alvos": 34,
+        "epa": -0.053,
+        "completos": 0.706
       }
     },
     {
@@ -146,14 +146,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 15,
-        "epa": 0.484,
-        "completos": 0.867
+        "alvos": 18,
+        "epa": 0.504,
+        "completos": 0.889
       },
       "sem_motion": {
-        "alvos": 21,
-        "epa": 0.537,
-        "completos": 0.857
+        "alvos": 18,
+        "epa": 0.526,
+        "completos": 0.833
       }
     },
     {
@@ -177,14 +177,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 51,
-        "epa": 0.067,
-        "completos": 0.647
+        "alvos": 56,
+        "epa": 0.041,
+        "completos": 0.607
       },
       "sem_motion": {
-        "alvos": 43,
-        "epa": 0.488,
-        "completos": 0.744
+        "alvos": 38,
+        "epa": 0.582,
+        "completos": 0.816
       }
     },
     {
@@ -270,14 +270,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 21,
-        "epa": 0.297,
-        "completos": 0.571
+        "alvos": 22,
+        "epa": 0.258,
+        "completos": 0.545
       },
       "sem_motion": {
-        "alvos": 14,
-        "epa": 0.133,
-        "completos": 0.571
+        "alvos": 13,
+        "epa": 0.186,
+        "completos": 0.615
       }
     },
     {

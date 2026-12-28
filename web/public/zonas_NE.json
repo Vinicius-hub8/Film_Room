@@ -4,13 +4,13 @@
     {
       "faixa": "atrás da linha",
       "lado": "left",
-      "alvos": 44,
-      "epa": -0.353,
-      "completos": 0.659,
+      "alvos": 47,
+      "epa": -0.358,
+      "completos": 0.681,
       "top_receptores": [
         {
           "nome": "R.Stevenson",
-          "alvos": 17
+          "alvos": 20
         },
         {
           "nome": "D.Douglas",
@@ -27,17 +27,17 @@
         "completos": 0.586
       },
       "sem_motion": {
-        "alvos": 15,
-        "epa": -0.148,
-        "completos": 0.8
+        "alvos": 18,
+        "epa": -0.196,
+        "completos": 0.833
       }
     },
     {
       "faixa": "atrás da linha",
       "lado": "middle",
-      "alvos": 8,
-      "epa": -0.576,
-      "completos": 0.5,
+      "alvos": 9,
+      "epa": -0.587,
+      "completos": 0.444,
       "top_receptores": [
         {
           "nome": "H.Henry",
@@ -45,7 +45,7 @@
         },
         {
           "nome": "D.Douglas",
-          "alvos": 1
+          "alvos": 2
         },
         {
           "nome": "A.Brown",
@@ -58,17 +58,17 @@
         "completos": 0.25
       },
       "sem_motion": {
-        "alvos": 4,
-        "epa": -0.097,
-        "completos": 0.75
+        "alvos": 5,
+        "epa": -0.213,
+        "completos": 0.6
       }
     },
     {
       "faixa": "atrás da linha",
       "lado": "right",
-      "alvos": 25,
-      "epa": -0.242,
-      "completos": 0.68,
+      "alvos": 26,
+      "epa": -0.24,
+      "completos": 0.692,
       "top_receptores": [
         {
           "nome": "R.Stevenson",
@@ -89,24 +89,24 @@
         "completos": 0.667
       },
       "sem_motion": {
-        "alvos": 13,
-        "epa": -0.525,
-        "completos": 0.692
+        "alvos": 14,
+        "epa": -0.502,
+        "completos": 0.714
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 70,
-      "epa": 0.067,
-      "completos": 0.729,
+      "alvos": 71,
+      "epa": 0.074,
+      "completos": 0.732,
       "top_receptores": [
         {
-          "nome": "E.Raridon",
-          "alvos": 10
+          "nome": "R.Stevenson",
+          "alvos": 11
         },
         {
-          "nome": "R.Stevenson",
+          "nome": "E.Raridon",
           "alvos": 10
         },
         {
@@ -120,28 +120,28 @@
         "completos": 0.75
       },
       "sem_motion": {
-        "alvos": 34,
-        "epa": -0.053,
-        "completos": 0.706
+        "alvos": 35,
+        "epa": -0.034,
+        "completos": 0.714
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 36,
-      "epa": 0.515,
-      "completos": 0.861,
+      "alvos": 39,
+      "epa": 0.454,
+      "completos": 0.846,
       "top_receptores": [
         {
-          "nome": "R.Stevenson",
-          "alvos": 6
-        },
-        {
           "nome": "D.Douglas",
-          "alvos": 6
+          "alvos": 7
         },
         {
           "nome": "H.Henry",
+          "alvos": 7
+        },
+        {
+          "nome": "R.Stevenson",
           "alvos": 6
         }
       ],
@@ -151,21 +151,21 @@
         "completos": 0.889
       },
       "sem_motion": {
-        "alvos": 18,
-        "epa": 0.526,
-        "completos": 0.833
+        "alvos": 21,
+        "epa": 0.411,
+        "completos": 0.81
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 94,
-      "epa": 0.26,
-      "completos": 0.691,
+      "alvos": 98,
+      "epa": 0.239,
+      "completos": 0.684,
       "top_receptores": [
         {
           "nome": "H.Henry",
-          "alvos": 19
+          "alvos": 21
         },
         {
           "nome": "M.Hollins",
@@ -182,9 +182,9 @@
         "completos": 0.607
       },
       "sem_motion": {
-        "alvos": 38,
-        "epa": 0.582,
-        "completos": 0.816
+        "alvos": 42,
+        "epa": 0.503,
+        "completos": 0.786
       }
     },
     {
@@ -221,9 +221,9 @@
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 21,
-      "epa": 0.844,
-      "completos": 0.667,
+      "alvos": 22,
+      "epa": 0.758,
+      "completos": 0.636,
       "top_receptores": [
         {
           "nome": "R.Doubs",
@@ -244,9 +244,9 @@
         "completos": 0.714
       },
       "sem_motion": {
-        "alvos": 7,
-        "epa": 0.636,
-        "completos": 0.571
+        "alvos": 8,
+        "epa": 0.425,
+        "completos": 0.5
       }
     },
     {

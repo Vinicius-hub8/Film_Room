@@ -22,14 +22,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 10,
-        "epa": 0.302,
-        "completos": 0.8
+        "alvos": 12,
+        "epa": 0.186,
+        "completos": 0.75
       },
       "sem_motion": {
-        "alvos": 15,
-        "epa": -1.046,
-        "completos": 0.6
+        "alvos": 13,
+        "epa": -1.146,
+        "completos": 0.615
       }
     },
     {
@@ -115,14 +115,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 56,
-        "epa": 0.216,
-        "completos": 0.732
+        "alvos": 58,
+        "epa": 0.213,
+        "completos": 0.741
       },
       "sem_motion": {
-        "alvos": 51,
-        "epa": -0.164,
-        "completos": 0.647
+        "alvos": 49,
+        "epa": -0.174,
+        "completos": 0.633
       }
     },
     {
@@ -146,14 +146,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 30,
-        "epa": -0.133,
-        "completos": 0.7
+        "alvos": 33,
+        "epa": 0.001,
+        "completos": 0.727
       },
       "sem_motion": {
-        "alvos": 33,
-        "epa": 0.173,
-        "completos": 0.788
+        "alvos": 30,
+        "epa": 0.056,
+        "completos": 0.767
       }
     },
     {
@@ -177,14 +177,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 64,
-        "epa": -0.154,
-        "completos": 0.703
+        "alvos": 66,
+        "epa": -0.171,
+        "completos": 0.682
       },
       "sem_motion": {
-        "alvos": 51,
-        "epa": 0.132,
-        "completos": 0.765
+        "alvos": 49,
+        "epa": 0.166,
+        "completos": 0.796
       }
     },
     {
@@ -270,14 +270,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 18,
-        "epa": 0.053,
-        "completos": 0.389
+        "alvos": 19,
+        "epa": 0.098,
+        "completos": 0.421
       },
       "sem_motion": {
-        "alvos": 27,
-        "epa": 0.374,
-        "completos": 0.63
+        "alvos": 26,
+        "epa": 0.353,
+        "completos": 0.615
       }
     },
     {
@@ -301,14 +301,14 @@
         }
       ],
       "com_motion": {
-        "alvos": 13,
-        "epa": -0.381,
-        "completos": 0.231
+        "alvos": 14,
+        "epa": -0.383,
+        "completos": 0.214
       },
       "sem_motion": {
-        "alvos": 11,
-        "epa": 0.181,
-        "completos": 0.364
+        "alvos": 10,
+        "epa": 0.241,
+        "completos": 0.4
       }
     },
     {

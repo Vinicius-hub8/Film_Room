@@ -66,9 +66,9 @@
     {
       "faixa": "atrás da linha",
       "lado": "right",
-      "alvos": 69,
-      "epa": 0.083,
-      "completos": 0.87,
+      "alvos": 70,
+      "epa": 0.075,
+      "completos": 0.857,
       "top_receptores": [
         {
           "nome": "K.Walker",
@@ -84,9 +84,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 41,
-        "epa": 0.153,
-        "completos": 0.878
+        "alvos": 42,
+        "epa": 0.138,
+        "completos": 0.857
       },
       "sem_motion": {
         "alvos": 28,
@@ -159,9 +159,9 @@
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 105,
-      "epa": 0.128,
-      "completos": 0.667,
+      "alvos": 104,
+      "epa": 0.134,
+      "completos": 0.673,
       "top_receptores": [
         {
           "nome": "T.Kelce",
@@ -177,9 +177,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 65,
-        "epa": 0.183,
-        "completos": 0.723
+        "alvos": 64,
+        "epa": 0.193,
+        "completos": 0.734
       },
       "sem_motion": {
         "alvos": 40,

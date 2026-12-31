@@ -97,13 +97,13 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 96,
-      "epa": 0.07,
-      "completos": 0.604,
+      "alvos": 97,
+      "epa": 0.075,
+      "completos": 0.608,
       "top_receptores": [
         {
           "nome": "T.McMillan",
-          "alvos": 21
+          "alvos": 22
         },
         {
           "nome": "J.Coker",
@@ -115,9 +115,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 49,
-        "epa": 0.077,
-        "completos": 0.551
+        "alvos": 50,
+        "epa": 0.087,
+        "completos": 0.56
       },
       "sem_motion": {
         "alvos": 47,
@@ -128,16 +128,16 @@
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 66,
-      "epa": 0.334,
-      "completos": 0.788,
+      "alvos": 65,
+      "epa": 0.33,
+      "completos": 0.785,
       "top_receptores": [
         {
-          "nome": "T.McMillan",
-          "alvos": 15
+          "nome": "J.Coker",
+          "alvos": 14
         },
         {
-          "nome": "J.Coker",
+          "nome": "T.McMillan",
           "alvos": 14
         },
         {
@@ -146,9 +146,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 29,
-        "epa": 0.475,
-        "completos": 0.724
+        "alvos": 28,
+        "epa": 0.472,
+        "completos": 0.714
       },
       "sem_motion": {
         "alvos": 37,

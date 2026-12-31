@@ -97,9 +97,9 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 107,
-      "epa": 0.035,
-      "completos": 0.692,
+      "alvos": 108,
+      "epa": 0.039,
+      "completos": 0.694,
       "top_receptores": [
         {
           "nome": "T.McBride",
@@ -107,7 +107,7 @@
         },
         {
           "nome": "K.Bourne",
-          "alvos": 17
+          "alvos": 18
         },
         {
           "nome": "Mi.Wilson",
@@ -115,9 +115,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 58,
-        "epa": 0.213,
-        "completos": 0.741
+        "alvos": 59,
+        "epa": 0.217,
+        "completos": 0.746
       },
       "sem_motion": {
         "alvos": 49,
@@ -159,9 +159,9 @@
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 115,
-      "epa": -0.027,
-      "completos": 0.73,
+      "alvos": 114,
+      "epa": -0.032,
+      "completos": 0.728,
       "top_receptores": [
         {
           "nome": "T.McBride",
@@ -177,9 +177,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 66,
-        "epa": -0.171,
-        "completos": 0.682
+        "alvos": 65,
+        "epa": -0.18,
+        "completos": 0.677
       },
       "sem_motion": {
         "alvos": 49,

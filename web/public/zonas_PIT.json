@@ -221,13 +221,13 @@
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 31,
-      "epa": 0.181,
-      "completos": 0.484,
+      "alvos": 32,
+      "epa": 0.136,
+      "completos": 0.469,
       "top_receptores": [
         {
           "nome": "D.Metcalf",
-          "alvos": 7
+          "alvos": 8
         },
         {
           "nome": "G.Bernard",
@@ -239,9 +239,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 15,
-        "epa": 0.011,
-        "completos": 0.467
+        "alvos": 16,
+        "epa": -0.069,
+        "completos": 0.438
       },
       "sem_motion": {
         "alvos": 16,
@@ -314,13 +314,13 @@
     {
       "faixa": "longo (20+)",
       "lado": "middle",
-      "alvos": 9,
-      "epa": -0.151,
-      "completos": 0.222,
+      "alvos": 8,
+      "epa": -0.011,
+      "completos": 0.25,
       "top_receptores": [
         {
           "nome": "D.Metcalf",
-          "alvos": 6
+          "alvos": 5
         },
         {
           "nome": "R.Wilson",
@@ -332,9 +332,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 4,
-        "epa": 0.8,
-        "completos": 0.5
+        "alvos": 3,
+        "epa": 1.492,
+        "completos": 0.667
       },
       "sem_motion": {
         "alvos": 5,

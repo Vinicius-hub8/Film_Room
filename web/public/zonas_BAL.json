@@ -221,9 +221,9 @@
     {
       "faixa": "médio (10-19)",
       "lado": "middle",
-      "alvos": 27,
-      "epa": 0.343,
-      "completos": 0.593,
+      "alvos": 26,
+      "epa": 0.376,
+      "completos": 0.615,
       "top_receptores": [
         {
           "nome": "J.Lane",
@@ -239,9 +239,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 13,
-        "epa": -0.016,
-        "completos": 0.385
+        "alvos": 12,
+        "epa": 0.024,
+        "completos": 0.417
       },
       "sem_motion": {
         "alvos": 14,
@@ -252,9 +252,9 @@
     {
       "faixa": "médio (10-19)",
       "lado": "right",
-      "alvos": 30,
-      "epa": 0.294,
-      "completos": 0.5,
+      "alvos": 31,
+      "epa": 0.268,
+      "completos": 0.484,
       "top_receptores": [
         {
           "nome": "Z.Flowers",
@@ -270,9 +270,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 14,
-        "epa": 0.328,
-        "completos": 0.429
+        "alvos": 15,
+        "epa": 0.274,
+        "completos": 0.4
       },
       "sem_motion": {
         "alvos": 16,

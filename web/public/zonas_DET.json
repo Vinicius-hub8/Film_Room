@@ -245,7 +245,7 @@
       },
       "sem_motion": {
         "alvos": 17,
-        "epa": 0.75,
+        "epa": 0.749,
         "completos": 0.588
       }
     },
@@ -284,7 +284,7 @@
       "faixa": "longo (20+)",
       "lado": "left",
       "alvos": 15,
-      "epa": 0.836,
+      "epa": 0.837,
       "completos": 0.6,
       "top_receptores": [
         {

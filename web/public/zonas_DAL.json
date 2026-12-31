@@ -4,9 +4,9 @@
     {
       "faixa": "atrás da linha",
       "lado": "left",
-      "alvos": 33,
-      "epa": -0.165,
-      "completos": 0.606,
+      "alvos": 34,
+      "epa": -0.147,
+      "completos": 0.618,
       "top_receptores": [
         {
           "nome": "J.Williams",
@@ -27,9 +27,9 @@
         "completos": 0.625
       },
       "sem_motion": {
-        "alvos": 9,
-        "epa": -0.467,
-        "completos": 0.556
+        "alvos": 10,
+        "epa": -0.377,
+        "completos": 0.6
       }
     },
     {
@@ -97,9 +97,9 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 112,
-      "epa": 0.275,
-      "completos": 0.759,
+      "alvos": 111,
+      "epa": 0.274,
+      "completos": 0.757,
       "top_receptores": [
         {
           "nome": "G.Pickens",
@@ -120,9 +120,9 @@
         "completos": 0.8
       },
       "sem_motion": {
-        "alvos": 67,
-        "epa": 0.238,
-        "completos": 0.731
+        "alvos": 66,
+        "epa": 0.235,
+        "completos": 0.727
       }
     },
     {

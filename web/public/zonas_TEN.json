@@ -66,9 +66,9 @@
     {
       "faixa": "atrás da linha",
       "lado": "right",
-      "alvos": 46,
-      "epa": -0.399,
-      "completos": 0.804,
+      "alvos": 47,
+      "epa": -0.379,
+      "completos": 0.809,
       "top_receptores": [
         {
           "nome": "W.Robinson",
@@ -84,9 +84,9 @@
         }
       ],
       "com_motion": {
-        "alvos": 19,
-        "epa": -0.383,
-        "completos": 0.842
+        "alvos": 20,
+        "epa": -0.338,
+        "completos": 0.85
       },
       "sem_motion": {
         "alvos": 27,
@@ -97,9 +97,9 @@
     {
       "faixa": "curto (0-9)",
       "lado": "left",
-      "alvos": 106,
-      "epa": 0.034,
-      "completos": 0.726,
+      "alvos": 105,
+      "epa": 0.031,
+      "completos": 0.724,
       "top_receptores": [
         {
           "nome": "C.Tate",
@@ -120,17 +120,17 @@
         "completos": 0.738
       },
       "sem_motion": {
-        "alvos": 64,
-        "epa": 0.031,
-        "completos": 0.719
+        "alvos": 63,
+        "epa": 0.025,
+        "completos": 0.714
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "middle",
-      "alvos": 36,
-      "epa": 0.012,
-      "completos": 0.75,
+      "alvos": 37,
+      "epa": 0.023,
+      "completos": 0.757,
       "top_receptores": [
         {
           "nome": "T.Pollard",
@@ -141,8 +141,8 @@
           "alvos": 7
         },
         {
-          "nome": "W.Robinson",
-          "alvos": 4
+          "nome": "X.Restrepo",
+          "alvos": 5
         }
       ],
       "com_motion": {
@@ -151,17 +151,17 @@
         "completos": 0.688
       },
       "sem_motion": {
-        "alvos": 20,
-        "epa": 0.287,
-        "completos": 0.8
+        "alvos": 21,
+        "epa": 0.292,
+        "completos": 0.81
       }
     },
     {
       "faixa": "curto (0-9)",
       "lado": "right",
-      "alvos": 106,
-      "epa": 0.158,
-      "completos": 0.726,
+      "alvos": 105,
+      "epa": 0.154,
+      "completos": 0.724,
       "top_receptores": [
         {
           "nome": "W.Robinson",
@@ -173,13 +173,13 @@
         },
         {
           "nome": "G.Helm",
-          "alvos": 13
+          "alvos": 12
         }
       ],
       "com_motion": {
-        "alvos": 45,
-        "epa": 0.149,
-        "completos": 0.756
+        "alvos": 44,
+        "epa": 0.141,
+        "completos": 0.75
       },
       "sem_motion": {
         "alvos": 61,

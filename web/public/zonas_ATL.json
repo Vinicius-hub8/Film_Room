@@ -40,11 +40,15 @@
       "completos": 0.0,
       "top_receptores": [
         {
-          "nome": "K.Pitts",
+          "nome": "J.Dotson",
           "alvos": 1
         },
         {
-          "nome": "Z.Branch",
+          "nome": "D.London",
+          "alvos": 1
+        },
+        {
+          "nome": "K.Pitts",
           "alvos": 1
         }
       ],

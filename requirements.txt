@@ -2,7 +2,7 @@
 # Faixas de versão: aceitam atualizações compatíveis, mas barram saltos de versão maior.
 nflreadpy>=0.1.5,<1
 pandas>=2.2,<4
-numpy>=1.26,<3
+numpy>=2.6.0,<3
 scipy>=1.11,<2
 pyarrow>=15
 scikit-learn>=1.4,<2
